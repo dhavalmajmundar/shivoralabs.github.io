@@ -482,6 +482,16 @@
         flex-direction: column;
       }
     }
+
+    /* Step 13: gold palette, blended logo, AA muted, no empty card */
+    :root { --muted: #c9cdd6; --teal: #e4c37f; }
+    .brand span { text-transform: none; letter-spacing: 0; }
+    .eyebrow { border-color: rgba(228,195,127,0.34); background: rgba(228,195,127,0.08); color: #f0d78c; }
+    .eyebrow::before { background: #e4c37f; box-shadow: 0 0 18px rgba(228,195,127,0.7); }
+    .hero-grid { align-items: start; }
+    .cadens-card { min-height: 0; align-content: start; gap: 14px;
+      background: radial-gradient(circle at 20% 14%, rgba(228,195,127,0.14), transparent 36%), var(--panel); }
+    .cadens-card img { mix-blend-mode: screen; }
   </style>
 </head>
 <body>

@@ -169,14 +169,18 @@ document.addEventListener("DOMContentLoaded", () => {
   if (cadensVideo) {
     const frame = cadensVideo.closest(".cadens-phone-frame");
     let cycleTimer = null;
-    const showScreenshot = () => { if (frame) frame.classList.add("show-screen"); };
+    const showScreenshot = () => { if (frame) { frame.classList.remove("video-playing"); frame.classList.add("show-screen"); } };
     const playCycle = () => {
-      if (frame) frame.classList.remove("show-screen");
-      try { cadensVideo.currentTime = 0; } catch (e) {}
-      cadensVideo.play().catch(() => {});
+      // Screenshot first (complete first impression), then logo
+      // animation from frame 0, then crossfade back to screenshot.
+      showScreenshot();
       window.clearTimeout(cycleTimer);
-      const dur = (cadensVideo.duration && isFinite(cadensVideo.duration)) ? cadensVideo.duration * 1000 : 4200;
-      cycleTimer = window.setTimeout(showScreenshot, Math.max(1200, dur - 150));
+      cycleTimer = window.setTimeout(() => {
+        try { cadensVideo.currentTime = 0; } catch (e) {}
+        cadensVideo.play().then(() => { if (frame) frame.classList.add("video-playing"); }).catch(() => {});
+        const dur = (cadensVideo.duration && isFinite(cadensVideo.duration)) ? cadensVideo.duration * 1000 : 4200;
+        cycleTimer = window.setTimeout(showScreenshot, Math.max(1200, dur - 150));
+      }, 900);
     };
     cadensVideo.addEventListener("ended", showScreenshot);
     if (prefersReducedMotion) {
@@ -200,7 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
               inView = false;
               window.clearTimeout(cycleTimer);
               cadensVideo.pause();
-              if (frame) frame.classList.remove("show-screen");
+              if (frame) { frame.classList.remove("video-playing"); frame.classList.add("show-screen"); }
               try { cadensVideo.currentTime = 0; } catch (e) {}
             }
           });

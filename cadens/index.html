@@ -423,7 +423,7 @@
       .invite-section { padding: 0 20px 56px; }
     }
   </style>
-  <link rel="stylesheet" href="../animations.css?v=20261214-13" />
+  <link rel="stylesheet" href="../animations.css?v=20261214-14" />
 </head>
 <body>
 
@@ -691,14 +691,16 @@
       if (vid) {
         const frame = vid.closest(".cadens-phone-frame");
         let timer = null, inView = false;
-        const showScreen = () => { if (frame) frame.classList.add("show-screen"); };
+        const showScreen = () => { if (frame) { frame.classList.remove("video-playing"); frame.classList.add("show-screen"); } };
         const playCycle = () => {
-          if (frame) frame.classList.remove("show-screen");
-          try { vid.currentTime = 0; } catch (e) {}
-          vid.play().catch(() => {});
+          showScreen();
           clearTimeout(timer);
-          const dur = (vid.duration && isFinite(vid.duration)) ? vid.duration * 1000 : 4200;
-          timer = setTimeout(showScreen, Math.max(1200, dur - 150));
+          timer = setTimeout(() => {
+            try { vid.currentTime = 0; } catch (e) {}
+            vid.play().then(() => { if (frame) frame.classList.add("video-playing"); }).catch(() => {});
+            const dur = (vid.duration && isFinite(vid.duration)) ? vid.duration * 1000 : 4200;
+            timer = setTimeout(showScreen, Math.max(1200, dur - 150));
+          }, 900);
         };
         vid.addEventListener("ended", showScreen);
         if (prefersReducedMotion) {
@@ -711,7 +713,7 @@
                 timer = setTimeout(function loop(){ if(inView){ playCycle(); timer=setTimeout(loop,8200);} }, 8200);
               } else if (!e.isIntersecting) {
                 inView = false; clearTimeout(timer); vid.pause();
-                if (frame) frame.classList.remove("show-screen");
+                if (frame) { frame.classList.remove("video-playing"); frame.classList.add("show-screen"); }
                 try { vid.currentTime = 0; } catch (err) {}
               }
             });

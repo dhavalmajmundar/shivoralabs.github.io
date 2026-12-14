@@ -623,3 +623,50 @@ main > section[id], section[id] {
   .product-visual { flex-direction: column; }
   .cadens-mini-screens { flex-direction: row; }
 }
+
+/* ============================================================
+   Step 14 (round 2): Cadens panel truncation fix.
+   Root cause: legacy styles.css `.product-visual img
+   { width: min(136px,30vw) !important }` applied to BOTH the
+   crossfade screenshot (squashed to 136px wide, full height,
+   cropped/shifted left, logo showing on right) AND the mini
+   screens (84px intended -> 136px, each ~278px tall, stacked
+   column ~566px making panel taller than viewport).
+   ============================================================ */
+.product-panel { padding: 20px; gap: 20px; }
+.product-visual {
+  display: flex; flex-direction: row; align-items: center;
+  justify-content: center; gap: 0; min-height: 0; padding: 16px;
+}
+.cadens-phone-frame {
+  position: relative; z-index: 1; flex: 0 0 auto;
+  width: 205px; aspect-ratio: 480 / 982; padding: 8px;
+  border-radius: 30px; overflow: hidden;
+}
+.cadens-video {
+  position: absolute; inset: 8px; z-index: 1;
+  width: calc(100% - 16px) !important; height: calc(100% - 16px);
+  object-fit: cover; object-position: center top; border-radius: 22px;
+}
+/* Screenshot visible by default: complete first paint, no
+   half-drawn arc. JS adds .video-playing to reveal the logo
+   animation, then removes it to crossfade back. */
+.product-visual .cadens-phone-screen,
+.cadens-phone-screen {
+  position: absolute; inset: 8px; z-index: 2;
+  width: calc(100% - 16px) !important; height: calc(100% - 16px);
+  object-fit: cover; object-position: center top; border-radius: 22px;
+  opacity: 1; transition: opacity 0.6s ease; pointer-events: none;
+}
+.cadens-phone-frame.video-playing .cadens-phone-screen { opacity: 0; }
+.cadens-phone-frame.show-screen .cadens-phone-screen { opacity: 1; }
+/* Mini screens removed from homepage panel: duplicate of the
+   crossfade + screenshot row, and their column truncated panel. */
+.cadens-mini-screens { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .cadens-phone-screen { transition: none; opacity: 1 !important; }
+}
+@media (max-width: 768px) {
+  .product-visual { flex-direction: row; padding: 14px; }
+  .cadens-phone-frame { width: min(205px, 68vw); }
+}
