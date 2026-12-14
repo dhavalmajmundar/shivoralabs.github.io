@@ -1,3 +1,390 @@
+/* Step 3: Premium Hero & Nav Polish */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle at 28% 32%,
+    rgba(196, 164, 92, 0.085),
+    rgba(110, 126, 78, 0.05) 42%,
+    transparent 72%
+  );
+  animation: heroAmbientDrift 22s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes heroAmbientDrift {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(1.5%, 1.2%, 0) scale(1.04);
+  }
+}
+
+.hero h1,
+.section-head h2 {
+  line-height: 1.12;
+}
+
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.hero-line {
+  display: block;
+}
+
+.hero-gold-line {
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, #c9a456, rgba(201, 164, 86, 0.2));
+  transform-origin: left center;
+}
+
+.site-header {
+  transition: background-color 0.35s ease, backdrop-filter 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+}
+
+.site-header.scrolled {
+  background: rgba(14, 16, 15, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before {
+    animation: none;
+  }
+  .site-header {
+    transition: none;
+  }
+}
+
+/* Step 4: Cadens Phone Frame & Shoe Mileage */
+.cadens-phone-frame {
+  width: 220px;
+  aspect-ratio: 9 / 16;
+  border-radius: 28px;
+  padding: 8px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.cadens-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 20px;
+  background: #0d0f0e;
+}
+
+.shoe-mileage {
+  margin: 18px 0 22px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.shoe-mileage-head {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  opacity: 0.9;
+}
+
+.shoe-mileage-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.shoe-mileage-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c9a456, #8fa064);
+  transform-origin: left center;
+}
+
+/* Step 5: Spacing, Hierarchy & Contrast Polish */
+:root {
+  --max: 1320px;
+}
+
+.hero {
+  min-height: auto;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.page-section {
+  padding: 44px 0;
+}
+
+main > section[id] {
+  scroll-margin-top: 96px;
+}
+
+.about-panel {
+  padding: 32px;
+}
+
+.product-visual {
+  background: radial-gradient(circle at center, rgba(201, 164, 86, 0.08), transparent 68%);
+  border-radius: 24px;
+  padding: 12px;
+}
+
+.site-footer {
+  padding-top: 44px;
+}
+
+.section-head {
+  margin-bottom: 32px;
+}
+
+.section-lede {
+  max-width: 70ch;
+}
+
+.session-true-line {
+  margin: 10px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #d9dce6;
+}
+
+.trust-item,
+.snapshot > div {
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  color: #f6f7fb;
+}
+
+.trust-item span,
+.snapshot > div span {
+  color: #d9dce6;
+}
+
+.cadens-phone-frame {
+  width: 300px;
+}
+
+.product-panel {
+  gap: 28px;
+  padding: 28px;
+}
+
+.product-meta-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+  font-size: 0.88rem;
+}
+
+.product-meta-links a {
+  color: #d9dce6;
+  text-decoration: none;
+}
+
+.product-meta-links a:hover {
+  color: var(--gold);
+}
+
+.service-grid,
+.coming-grid {
+  align-items: stretch;
+}
+
+.service-card,
+.coming-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.service-card p,
+.coming-card p {
+  color: #d9dce6;
+}
+
+.coming-links-clean {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.coming-links-clean a::after {
+  content: none !important;
+}
+
+.process-grid-timeline::before {
+  z-index: 0;
+}
+
+.process-step,
+.process-badge {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-wrap {
+  align-items: start;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(232, 234, 241, 0.18);
+  color: #f6f7fb;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(228, 195, 127, 0.2);
+  outline: none;
+}
+
+.footer-links-col a,
+.footer-desc {
+  color: #d9dce6;
+}
+
+.footer-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.footer-social-row a {
+  color: #d9dce6;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.footer-social-row a:hover {
+  color: var(--gold);
+}
+
+/* Shivora Assistant: icon-only circle, expand on hover/focus */
+.assistant-launcher {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 999px;
+  justify-content: center;
+  gap: 0;
+  transition: width 0.25s ease, padding 0.25s ease, gap 0.25s ease;
+}
+
+.assistant-launcher span {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.25s ease, opacity 0.2s ease;
+}
+
+@media (hover: hover) {
+  .assistant-launcher:hover,
+  .assistant-launcher:focus-visible {
+    width: auto;
+    padding: 0 18px;
+    gap: 10px;
+  }
+
+  .assistant-launcher:hover span,
+  .assistant-launcher:focus-visible span {
+    max-width: 160px;
+    opacity: 1;
+  }
+}
+
+/* Step 6 Addendum: Cadens App Screenshot Row */
+.cadens-screens-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 260px));
+  justify-content: center;
+  gap: 20px;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+}
+
+.cadens-screen-item {
+  border-radius: 22px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.cadens-screen-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+}
+
+@media (max-width: 768px) {
+  .cadens-screens-row {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    justify-content: flex-start;
+    padding: 16px 20px 36px;
+  }
+
+  .cadens-screen-item {
+    flex: 0 0 220px;
+    scroll-snap-align: start;
+  }
+}
+
 /* Animations & Motion System - Shivora Labs */
 
 /* Smooth Scroll Reveal */

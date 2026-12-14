@@ -13,6 +13,226 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", handleScroll);
   handleScroll(); // Initial check
 
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isTouchDevice = window.matchMedia("(pointer: coarse)").matches || ("ontouchstart" in window && navigator.maxTouchPoints > 0);
+  let lenis = null;
+
+  if (!prefersReducedMotion && !isTouchDevice && typeof Lenis !== "undefined") {
+    lenis = new Lenis({
+      smoothWheel: true,
+      syncTouch: false
+    });
+
+    if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = (time) => {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      };
+      requestAnimationFrame(raf);
+    }
+  }
+
+  if (!prefersReducedMotion && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero headline line-mask reveal
+    const heroHeadline = document.querySelector(".hero h1");
+    let headlineDuration = 0.9;
+    if (heroHeadline) {
+      const originalHTML = heroHeadline.innerHTML;
+      const words = heroHeadline.innerText.trim().split(/\s+/);
+      if (words.length > 0) {
+        heroHeadline.innerHTML = words.map((w) => `<span class="hw">${w}</span>`).join(" ");
+        const spans = Array.from(heroHeadline.querySelectorAll(".hw"));
+        const lines = [];
+        let currentTop = null;
+        let currentLine = [];
+        spans.forEach((span) => {
+          const top = span.offsetTop;
+          if (currentTop === null || Math.abs(top - currentTop) <= 4) {
+            currentTop = top;
+            currentLine.push(span.textContent);
+          } else {
+            lines.push(currentLine.join(" "));
+            currentTop = top;
+            currentLine = [span.textContent];
+          }
+        });
+        if (currentLine.length) lines.push(currentLine.join(" "));
+
+        if (lines.length > 0) {
+          heroHeadline.innerHTML = lines
+            .map((line) => `<span class="hero-line-mask"><span class="hero-line">${line}</span></span>`)
+            .join("");
+          const lineEls = heroHeadline.querySelectorAll(".hero-line");
+          gsap.from(lineEls, {
+            yPercent: 108,
+            opacity: 0,
+            duration: 1.0,
+            stagger: 0.14,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            onComplete: () => {
+              lineEls.forEach((el) => {
+                if (el.parentElement) el.parentElement.style.overflow = "visible";
+              });
+            }
+          });
+          headlineDuration = 1.0 + (lineEls.length - 1) * 0.14;
+        } else {
+          heroHeadline.innerHTML = originalHTML;
+        }
+      }
+
+      // Gold accent line draws left-to-right after headline lands
+      const goldLine = document.createElement("span");
+      goldLine.className = "hero-gold-line";
+      goldLine.setAttribute("aria-hidden", "true");
+      heroHeadline.insertAdjacentElement("afterend", goldLine);
+      gsap.from(goldLine, {
+        scaleX: 0,
+        duration: 0.9,
+        delay: Math.max(0.5, headlineDuration - 0.15),
+        ease: "power2.out"
+      });
+    }
+
+    gsap.from(".hero .hero-actions", {
+      y: 16,
+      opacity: 0,
+      duration: 0.9,
+      delay: 0.25,
+      ease: "power2.out",
+      clearProps: "transform,opacity"
+    });
+
+    // Magnetic primary hero button (desktop mouse only)
+    const primaryHeroBtn = document.querySelector(".hero .hero-actions a");
+    if (primaryHeroBtn && !isTouchDevice) {
+      primaryHeroBtn.addEventListener("mousemove", (e) => {
+        const rect = primaryHeroBtn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.2;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.2;
+        const x = Math.max(-6, Math.min(6, dx));
+        const y = Math.max(-6, Math.min(6, dy));
+        gsap.to(primaryHeroBtn, { x, y, duration: 0.35, ease: "power2.out" });
+      });
+      primaryHeroBtn.addEventListener("mouseleave", () => {
+        gsap.to(primaryHeroBtn, { x: 0, y: 0, duration: 0.85, ease: "elastic.out(1, 0.45)" });
+      });
+    }
+
+    document.querySelectorAll("main > section:not(.hero)").forEach((section) => {
+      gsap.from(section, {
+        y: 24,
+        opacity: 0,
+        duration: 0.85,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 86%",
+          once: true
+        }
+      });
+    });
+
+    // Step 4: Cadens section parallax, heading line-reveal, links stagger & shoe mileage
+    const cadensPhone = document.querySelector(".cadens-phone-frame");
+    if (cadensPhone) {
+      gsap.fromTo(
+        cadensPhone,
+        { yPercent: 6, rotate: -2 },
+        {
+          yPercent: -6,
+          rotate: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#cadens",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true
+          }
+        }
+      );
+    }
+
+    const cadensLinks = document.querySelectorAll("#cadens .product-links a");
+    if (cadensLinks.length > 0) {
+      gsap.from(cadensLinks, {
+        y: 12,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.06,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: "#cadens .product-links",
+          start: "top 90%",
+          once: true
+        }
+      });
+    }
+
+    const mileageFill = document.querySelector(".shoe-mileage-fill");
+    const mileageCount = document.querySelector(".shoe-mileage-count");
+    if (mileageFill && mileageCount) {
+      const counter = { val: 0 };
+      gsap.from(mileageFill, {
+        scaleX: 0,
+        duration: 1.2,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".shoe-mileage",
+          start: "top 88%",
+          once: true
+        }
+      });
+      gsap.to(counter, {
+        val: 300,
+        duration: 1.2,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".shoe-mileage",
+          start: "top 88%",
+          once: true
+        },
+        onUpdate: () => {
+          mileageCount.textContent = Math.round(counter.val);
+        }
+      });
+    }
+  }
+
+  // Step 4: Cadens video play/pause on visibility + reduced-motion guard
+  const cadensVideo = document.querySelector(".cadens-video");
+  if (cadensVideo) {
+    if (prefersReducedMotion) {
+      cadensVideo.removeAttribute("autoplay");
+      cadensVideo.pause();
+    } else if ("IntersectionObserver" in window) {
+      const videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              cadensVideo.play().catch(() => {});
+            } else {
+              cadensVideo.pause();
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+      videoObserver.observe(cadensVideo);
+    }
+  }
+
   // Keep in-page navigation landing positions consistent with the sticky header.
   const legacyHashMap = {
     "#work": "#home",
@@ -28,9 +248,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const visibleTarget = target;
     const headerHeight = header ? header.getBoundingClientRect().height : 0;
-    const offset = headerHeight;
+    const offset = headerHeight + 24;
     const top = visibleTarget.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top: Math.max(0, top), behavior });
+    if (lenis) {
+      lenis.scrollTo(Math.max(0, top), { immediate: behavior === "auto" });
+    } else {
+      window.scrollTo({ top: Math.max(0, top), behavior });
+    }
     if (updateHash) {
       history.pushState(null, "", targetId);
     }
