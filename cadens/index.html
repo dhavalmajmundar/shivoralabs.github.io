@@ -423,7 +423,7 @@
       .invite-section { padding: 0 20px 56px; }
     }
   </style>
-  <link rel="stylesheet" href="../animations.css?v=20261214-14" />
+  <link rel="stylesheet" href="../animations.css?v=20261214-15" />
 </head>
 <body>
 
@@ -668,11 +668,25 @@
         const target = document.querySelector(id);
         if (!target) return;
         const label = target.querySelector(".section-label") || target;
-        const offset = (nav ? nav.getBoundingClientRect().height : 57) + 24;
-        const top = Math.max(0, label.getBoundingClientRect().top + window.scrollY - offset);
+        const offset = () => (nav ? nav.getBoundingClientRect().height : 57) + 24;
+        const top = Math.max(0, label.getBoundingClientRect().top + window.scrollY - offset());
         if (lenis) lenis.scrollTo(top, { immediate: behavior === "auto" });
         else window.scrollTo({ top, behavior: behavior || "smooth" });
+        const token = ++scrollToAnchor.token;
+        window.setTimeout(() => {
+          if (token !== scrollToAnchor.token) return;
+          const delta = label.getBoundingClientRect().top - offset();
+          if (Math.abs(delta) > 1 && Math.abs(delta) < 160) {
+            const corrected = Math.max(0, window.scrollY + delta);
+            if (lenis) lenis.scrollTo(corrected, { immediate: true });
+            else window.scrollTo({ top: corrected, behavior: "auto" });
+          }
+        }, behavior === "auto" ? 60 : 780);
       }
+      scrollToAnchor.token = 0;
+      ["wheel", "touchstart"].forEach((evt) =>
+        window.addEventListener(evt, () => { scrollToAnchor.token++; }, { passive: true })
+      );
       document.querySelectorAll('a[href^="#"]').forEach((a) => {
         a.addEventListener("click", (e) => {
           const id = a.getAttribute("href");

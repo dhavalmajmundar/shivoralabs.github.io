@@ -177,10 +177,6 @@ section[id] {
   background: rgba(255, 255, 255, 0.04);
 }
 
-#contact {
-  padding-top: 28px;
-}
-
 .about-panel {
   padding: 32px;
 }
@@ -554,11 +550,8 @@ html { scroll-padding-top: calc(var(--header-h) + var(--anchor-gap)); }
    accounting for each section's eyebrow inset. */
 main > section[id], section[id] {
   padding-top: 0 !important;
-  scroll-margin-top: calc(var(--header-h) + 9px);
+  scroll-margin-top: calc(var(--header-h) + var(--anchor-gap));
 }
-#home { scroll-margin-top: calc(var(--header-h) + var(--anchor-gap)); }
-#about { scroll-margin-top: calc(var(--header-h) - 21px); }
-#contact { scroll-margin-top: calc(var(--header-h) - 9px); }
 .page-section { padding-bottom: 40px; }
 .section-head { padding-top: 0; border-top: 0; margin-bottom: 24px; }
 
@@ -669,4 +662,74 @@ main > section[id], section[id] {
 @media (max-width: 768px) {
   .product-visual { flex-direction: row; padding: 14px; }
   .cadens-phone-frame { width: min(205px, 68vw); }
+}
+
+/* ============================================================
+   Step 15 (round 3): Contact anchor + footer alignment.
+   Contact differed because (a) its kicker sits inside the
+   padded contact card (48px inset) while other kickers sit at
+   section top, and (b) per-section scroll-margin special
+   cases (#contact header-9, #about header-21, generic
+   header+9) made native/hash landings section-dependent.
+   Now: ONE formula everywhere — eyebrow lands at
+   header-height + 24px (JS targets the kicker element itself
+   and runs a settle-correction pass; scroll-margin above is
+   the uniform native fallback). No per-section offsets.
+   ============================================================ */
+main > section[id], section[id] {
+  scroll-margin-top: calc(var(--header-h) + var(--anchor-gap));
+}
+/* Kicker ancestors must not carry reveal transform into the
+   measurement (24px translate = 24px landing error). */
+.section-head.reveal, .contact-wrap.reveal, .about-panel.reveal {
+  transform: none;
+}
+
+/* Footer: brand left, Studio center, Featured App flush right.
+   Was 1.5fr/1fr/1fr with left-aligned columns, leaving the
+   Featured App text stranded ~73% across with dead space
+   to its right. */
+.footer-top {
+  grid-template-columns: minmax(260px, 1.5fr) 1fr 1fr;
+}
+.footer-top > .footer-links-col:nth-child(2) {
+  justify-self: center;
+}
+.footer-top > .footer-links-col:last-child {
+  justify-self: end;
+  text-align: right;
+}
+.footer-top > .footer-links-col:last-child ul {
+  align-items: flex-end;
+}
+/* Bottom bar: copyright left, Privacy/Terms center, top right. */
+.footer-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.footer-bottom .footer-legal { justify-self: center; }
+.footer-bottom .back-to-top { justify-self: end; }
+@media (max-width: 900px) {
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-top > .footer-links-col:nth-child(2) { justify-self: start; }
+  .footer-top > .footer-links-col:last-child {
+    justify-self: end; text-align: right;
+  }
+}
+@media (max-width: 640px) {
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-top > .footer-links-col:last-child {
+    justify-self: start; text-align: left;
+  }
+  .footer-top > .footer-links-col:last-child ul {
+    align-items: flex-start;
+  }
+  .footer-bottom {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 14px;
+  }
+  .footer-bottom .footer-legal,
+  .footer-bottom .back-to-top { justify-self: start; }
 }

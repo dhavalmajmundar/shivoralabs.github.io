@@ -231,19 +231,44 @@ document.addEventListener("DOMContentLoaded", () => {
     target.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
     if (target.classList.contains("reveal")) target.classList.add("is-visible");
     const visibleTarget = target.querySelector(".section-kicker, .eyebrow") || target;
-    const headerHeight = header ? header.getBoundingClientRect().height : 0;
-    const offset = headerHeight + 24;
-    const top = visibleTarget.getBoundingClientRect().top + window.scrollY - offset;
+    // One formula for every section, Contact included: the
+    // eyebrow/kicker lands exactly header-height + 24px.
+    // (Contact's kicker is inside the padded card; targeting
+    // the kicker itself absorbs that inset.)
+    const landingTop = () => {
+      const headerHeight = header ? header.getBoundingClientRect().height : 0;
+      return visibleTarget.getBoundingClientRect().top + window.scrollY - (headerHeight + 24);
+    };
     if (lenis) {
-      lenis.scrollTo(Math.max(0, top), { immediate: behavior === "auto" });
+      lenis.scrollTo(Math.max(0, landingTop()), { immediate: behavior === "auto" });
     } else {
-      window.scrollTo({ top: Math.max(0, top), behavior });
+      window.scrollTo({ top: Math.max(0, landingTop()), behavior });
     }
+    // Settle correction: reveal transitions / Lenis easing can
+    // leave the eyebrow a few dozen px off (Contact differed
+    // from other sections). Re-measure once settled and nudge
+    // to the exact landing if still close and user hasn't
+    // scrolled away.
+    const token = ++scrollToAnchor.token;
+    window.setTimeout(() => {
+      if (token !== scrollToAnchor.token) return;
+      const headerHeight = header ? header.getBoundingClientRect().height : 0;
+      const delta = visibleTarget.getBoundingClientRect().top - (headerHeight + 24);
+      if (Math.abs(delta) > 1 && Math.abs(delta) < 160) {
+        const corrected = Math.max(0, window.scrollY + delta);
+        if (lenis) lenis.scrollTo(corrected, { immediate: true });
+        else window.scrollTo({ top: corrected, behavior: "auto" });
+      }
+    }, behavior === "auto" ? 60 : 780);
     if (updateHash) {
       history.pushState(null, "", targetId);
     }
   }
 
+  scrollToAnchor.token = 0;
+  ["wheel", "touchstart"].forEach((evt) =>
+    window.addEventListener(evt, () => { scrollToAnchor.token++; }, { passive: true })
+  );
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener("click", (event) => {
       const targetId = anchor.getAttribute("href");
