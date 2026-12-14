@@ -50,9 +50,7 @@
 
 .hero-line-mask {
   display: block;
-  overflow: hidden;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
+  overflow: visible;
 }
 
 .hero-line {
@@ -157,7 +155,11 @@
 }
 
 main > section[id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 84px;
+}
+
+#contact {
+  padding-top: 28px;
 }
 
 .about-panel {
@@ -310,7 +312,23 @@ main > section[id] {
   color: var(--gold);
 }
 
-/* Shivora Assistant: icon-only circle, expand on hover/focus */
+/* Shivora Assistant: icon-only circle, expand on hover/focus, hide when panel open */
+.assistant-widget:has(.assistant-panel.open) .assistant-launcher {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.process-breadcrumb span,
+.footer-copy,
+.footer-legal-block span {
+  color: #b8becd;
+}
+
+.contact-form input:invalid,
+.contact-form select:invalid,
+.contact-form textarea:invalid {
+  box-shadow: none;
+}
 .assistant-launcher {
   width: 48px;
   height: 48px;

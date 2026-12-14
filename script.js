@@ -72,17 +72,12 @@ document.addEventListener("DOMContentLoaded", () => {
             .join("");
           const lineEls = heroHeadline.querySelectorAll(".hero-line");
           gsap.from(lineEls, {
-            yPercent: 108,
+            y: 14,
             opacity: 0,
-            duration: 1.0,
-            stagger: 0.14,
-            ease: "power3.out",
-            clearProps: "transform,opacity",
-            onComplete: () => {
-              lineEls.forEach((el) => {
-                if (el.parentElement) el.parentElement.style.overflow = "visible";
-              });
-            }
+            duration: 0.85,
+            stagger: 0.12,
+            ease: "power2.out",
+            clearProps: "transform,opacity"
           });
           headlineDuration = 1.0 + (lineEls.length - 1) * 0.14;
         } else {
@@ -130,20 +125,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll("main > section:not(.hero)").forEach((section) => {
       gsap.from(section, {
-        y: 24,
-        opacity: 0,
-        duration: 0.85,
+        y: 18,
+        duration: 0.7,
         ease: "power2.out",
-        clearProps: "transform,opacity",
+        clearProps: "transform",
         scrollTrigger: {
           trigger: section,
-          start: "top 86%",
+          start: "top 88%",
           once: true
         }
       });
     });
 
-    // Step 4: Cadens section parallax, heading line-reveal, links stagger & shoe mileage
+    // Step 4: Cadens section parallax
     const cadensPhone = document.querySelector(".cadens-phone-frame");
     if (cadensPhone) {
       gsap.fromTo(
@@ -161,23 +155,6 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         }
       );
-    }
-
-    const cadensLinks = document.querySelectorAll("#cadens .product-links a");
-    if (cadensLinks.length > 0) {
-      gsap.from(cadensLinks, {
-        y: 12,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.06,
-        ease: "power2.out",
-        clearProps: "transform,opacity",
-        scrollTrigger: {
-          trigger: "#cadens .product-links",
-          start: "top 90%",
-          once: true
-        }
-      });
     }
 
     const mileageFill = document.querySelector(".shoe-mileage-fill");
@@ -248,7 +225,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const visibleTarget = target;
     const headerHeight = header ? header.getBoundingClientRect().height : 0;
-    const offset = headerHeight + 24;
+    const offset = headerHeight + 12;
     const top = visibleTarget.getBoundingClientRect().top + window.scrollY - offset;
     if (lenis) {
       lenis.scrollTo(Math.max(0, top), { immediate: behavior === "auto" });
