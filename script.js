@@ -303,6 +303,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Fail-safe: ensure all .reveal elements are visible even if IO/GSAP is slow
+  window.setTimeout(() => {
+    document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => {
+      el.classList.add("is-visible");
+    });
+  }, 1200);
+
   // 3. Scroll Reveal System using IntersectionObserver
   const revealElements = document.querySelectorAll(".reveal");
   if (revealElements.length > 0) {

@@ -314,8 +314,7 @@ main > section[id] {
 
 /* Shivora Assistant: icon-only circle, expand on hover/focus, hide when panel open */
 .assistant-widget:has(.assistant-panel.open) .assistant-launcher {
-  opacity: 0;
-  pointer-events: none;
+  display: none;
 }
 
 .process-breadcrumb span,
