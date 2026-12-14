@@ -11,7 +11,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
   window.addEventListener("scroll", handleScroll);
-  handleScroll(); // Initial check
+  if (header) {
+    document.documentElement.style.setProperty("--header-h", `${Math.round(header.getBoundingClientRect().height)}px`);
+  }
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouchDevice = window.matchMedia("(pointer: coarse)").matches || ("ontouchstart" in window && navigator.maxTouchPoints > 0);
@@ -225,7 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const visibleTarget = target;
     const headerHeight = header ? header.getBoundingClientRect().height : 0;
-    const offset = headerHeight - 20;
+    const offset = headerHeight + 24;
     const top = visibleTarget.getBoundingClientRect().top + window.scrollY - offset;
     if (lenis) {
       lenis.scrollTo(Math.max(0, top), { immediate: behavior === "auto" });

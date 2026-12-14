@@ -142,6 +142,8 @@
 /* Step 5: Spacing, Hierarchy & Contrast Polish */
 :root {
   --max: 1320px;
+  --header-h: 77px;
+  --anchor-gap: 24px;
 }
 
 .hero {
@@ -151,11 +153,13 @@
 }
 
 .page-section {
-  padding: 44px 0;
+  padding: 0 0 44px;
 }
 
-main > section[id] {
-  scroll-margin-top: 57px;
+main > section[id],
+section[id] {
+  scroll-margin-top: calc(var(--header-h) + var(--anchor-gap));
+  padding-top: 0 !important;
 }
 
 .cadens-mini-screens {
