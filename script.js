@@ -225,7 +225,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const visibleTarget = target;
     const headerHeight = header ? header.getBoundingClientRect().height : 0;
-    const offset = headerHeight + 12;
+    const offset = headerHeight - 20;
     const top = visibleTarget.getBoundingClientRect().top + window.scrollY - offset;
     if (lenis) {
       lenis.scrollTo(Math.max(0, top), { immediate: behavior === "auto" });
