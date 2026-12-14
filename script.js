@@ -11,9 +11,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
   window.addEventListener("scroll", handleScroll);
-  if (header) {
-    document.documentElement.style.setProperty("--header-h", `${Math.round(header.getBoundingClientRect().height)}px`);
-  }
+  const syncHeaderHeight = () => {
+    if (header) {
+      document.documentElement.style.setProperty("--header-h", `${Math.round(header.getBoundingClientRect().height)}px`);
+    }
+  };
+  syncHeaderHeight();
+  window.addEventListener("resize", syncHeaderHeight);
+  window.addEventListener("load", syncHeaderHeight);
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouchDevice = window.matchMedia("(pointer: coarse)").matches || ("ontouchstart" in window && navigator.maxTouchPoints > 0);
@@ -125,39 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    document.querySelectorAll("main > section:not(.hero)").forEach((section) => {
-      gsap.from(section, {
-        y: 18,
-        duration: 0.7,
-        ease: "power2.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 88%",
-          once: true
-        }
-      });
-    });
 
-    // Step 4: Cadens section parallax
-    const cadensPhone = document.querySelector(".cadens-phone-frame");
-    if (cadensPhone) {
-      gsap.fromTo(
-        cadensPhone,
-        { yPercent: 6, rotate: -2 },
-        {
-          yPercent: -6,
-          rotate: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#cadens",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true
-          }
-        }
-      );
-    }
 
     const mileageFill = document.querySelector(".shoe-mileage-fill");
     const mileageCount = document.querySelector(".shoe-mileage-count");
@@ -189,24 +162,50 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Step 4: Cadens video play/pause on visibility + reduced-motion guard
+  // Cadens phone: complete poster first paint; on entering view restart
+  // the logo animation from frame 0, then crossfade to the Home
+  // screenshot, hold, and loop. Never a half-drawn first frame.
   const cadensVideo = document.querySelector(".cadens-video");
   if (cadensVideo) {
+    const frame = cadensVideo.closest(".cadens-phone-frame");
+    let cycleTimer = null;
+    const showScreenshot = () => { if (frame) frame.classList.add("show-screen"); };
+    const playCycle = () => {
+      if (frame) frame.classList.remove("show-screen");
+      try { cadensVideo.currentTime = 0; } catch (e) {}
+      cadensVideo.play().catch(() => {});
+      window.clearTimeout(cycleTimer);
+      const dur = (cadensVideo.duration && isFinite(cadensVideo.duration)) ? cadensVideo.duration * 1000 : 4200;
+      cycleTimer = window.setTimeout(showScreenshot, Math.max(1200, dur - 150));
+    };
+    cadensVideo.addEventListener("ended", showScreenshot);
     if (prefersReducedMotion) {
       cadensVideo.removeAttribute("autoplay");
       cadensVideo.pause();
+      showScreenshot();
     } else if ("IntersectionObserver" in window) {
+      let inView = false;
       const videoObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              cadensVideo.play().catch(() => {});
-            } else {
+            if (entry.isIntersecting && !inView) {
+              inView = true;
+              playCycle();
+              cycleTimer = window.setTimeout(function loop() {
+                if (!inView) return;
+                playCycle();
+                cycleTimer = window.setTimeout(loop, 8200);
+              }, 8200);
+            } else if (!entry.isIntersecting) {
+              inView = false;
+              window.clearTimeout(cycleTimer);
               cadensVideo.pause();
+              if (frame) frame.classList.remove("show-screen");
+              try { cadensVideo.currentTime = 0; } catch (e) {}
             }
           });
         },
-        { threshold: 0.15 }
+        { threshold: 0.25 }
       );
       videoObserver.observe(cadensVideo);
     }
@@ -225,7 +224,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const target = document.querySelector(targetId);
     if (!target) return;
 
-    const visibleTarget = target;
+    target.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+    if (target.classList.contains("reveal")) target.classList.add("is-visible");
+    const visibleTarget = target.querySelector(".section-kicker, .eyebrow") || target;
     const headerHeight = header ? header.getBoundingClientRect().height : 0;
     const offset = headerHeight + 24;
     const top = visibleTarget.getBoundingClientRect().top + window.scrollY - offset;

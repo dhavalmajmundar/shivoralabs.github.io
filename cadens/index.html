@@ -24,14 +24,14 @@
       --line-strong: rgba(245, 245, 240, 0.18);
       --text: #f5f5f0;
       --soft: #dedbd0;
-      --muted: #a1a1a1;
-      --teal: #7ed7c5;
-      --teal-dim: rgba(126, 215, 197, 0.15);
+      --muted: #b8becd;
+      --teal: #e4c37f;
+      --teal-dim: rgba(228, 195, 127, 0.15);
       --gold: #c9a84c;
       --gold-2: #f0d78c;
       --shadow: 0 24px 80px rgba(0, 0, 0, 0.46);
       --radius: 8px;
-      --max: 1140px;
+      --max: 1320px;
       --font-display: 'Instrument Serif', Georgia, serif;
       --font-sans: 'Work Sans', system-ui, -apple-system, sans-serif;
     }
@@ -40,7 +40,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 80px;
+      scroll-padding-top: 81px; /* 57px nav + 24px gap */
     }
 
     body {
@@ -118,7 +118,7 @@
       align-items: center;
       gap: 6px;
       background: var(--teal-dim);
-      border: 1px solid rgba(126, 215, 197, 0.3);
+      border: 1px solid rgba(228, 195, 127, 0.3);
       color: var(--teal);
       font-size: 0.78rem;
       font-weight: 600;
@@ -174,14 +174,14 @@
       transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
     }
     .store-button.google {
-      border-color: rgba(126, 215, 197, 0.28);
+      border-color: rgba(228, 195, 127, 0.28);
       background:
-        linear-gradient(135deg, rgba(126, 215, 197, 0.18), rgba(201, 168, 76, 0.1)),
+        linear-gradient(135deg, rgba(228, 195, 127, 0.18), rgba(201, 168, 76, 0.1)),
         #050505;
     }
     .store-button:hover {
       transform: translateY(-1px);
-      border-color: rgba(126, 215, 197, 0.48);
+      border-color: rgba(228, 195, 127, 0.48);
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.36);
       text-decoration: none;
     }
@@ -238,8 +238,9 @@
     .section {
       max-width: var(--max);
       margin: 0 auto;
-      padding: 80px 24px;
+      padding: 0 24px 64px;
     }
+    section[id] { scroll-margin-top: 81px; }
     .section-label {
       font-size: 0.78rem;
       font-weight: 700;
@@ -261,7 +262,7 @@
     }
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
     .feat-card {
@@ -280,7 +281,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
+      color: var(--gold-2);
       margin-bottom: 16px;
     }
     .feat-card h3 {
@@ -299,12 +300,12 @@
     .screenshots-inner {
       max-width: var(--max);
       margin: 0 auto;
-      padding: 80px 24px;
+      padding: 0 24px 64px;
     }
     .screenshots-scroll {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 16px;
-      overflow-x: auto;
       padding-bottom: 8px;
       scrollbar-width: thin;
       scrollbar-color: var(--line-strong) transparent;
@@ -312,9 +313,14 @@
     .screenshots-scroll::-webkit-scrollbar { height: 4px; }
     .screenshots-scroll::-webkit-scrollbar-track { background: transparent; }
     .screenshots-scroll::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 2px; }
-    .screenshot-item {
-      flex-shrink: 0;
-      width: 200px;
+    .screenshot-item { width: auto; min-width: 0; }
+    @media (max-width: 900px) {
+      .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .screenshots-scroll { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .features-grid { grid-template-columns: minmax(0, 1fr); }
+      .screenshots-scroll { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .screenshot-frame {
       background: var(--panel-2);
@@ -342,7 +348,7 @@
       flex-direction: column;
       gap: 12px;
     }
-    .unique-card .emoji { font-size: 2rem; }
+    .unique-card .emoji { color: var(--gold-2); line-height: 0; }
     .unique-card h3 { font-size: 1.15rem; font-weight: 800; }
     .unique-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
     .unique-tag {
@@ -363,7 +369,7 @@
     .invite-section {
       max-width: 640px;
       margin: 0 auto;
-      padding: 80px 24px;
+      padding: 0 24px 64px;
       text-align: center;
     }
     .invite-section .section-label { display: block; text-align: center; }
@@ -414,10 +420,10 @@
       .hero-visual { justify-content: center; }
       .phone-frame.side { display: none; }
       .nav-links { display: none; }
-      .invite-section { padding: 60px 20px; }
+      .invite-section { padding: 0 20px 56px; }
     }
   </style>
-  <link rel="stylesheet" href="../animations.css?v=20261214-12" />
+  <link rel="stylesheet" href="../animations.css?v=20261214-13" />
 </head>
 <body>
 
@@ -453,7 +459,7 @@
       <p class="session-true-line" style="margin-bottom: 16px;">Know when your shoes are done — around 300 miles.</p>
       <div class="hero-actions">
         <a class="button primary" href="https://apps.apple.com/us/app/cadens-fitness/id6807950958" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:#e4c37f;color:#05060a;font-weight:600;text-decoration:none;"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M16.36 1.45c0 1.08-.44 2.11-1.16 2.89-.77.84-2.02 1.49-3.03 1.4-.12-1.03.43-2.13 1.12-2.88.77-.83 2.12-1.45 3.07-1.41zm3.58 16.92c-.61 1.4-.9 2.03-1.68 3.27-1.09 1.68-2.62 3.78-4.52 3.8-1.69.02-2.13-1.1-4.42-1.09-2.29.01-2.77 1.11-4.46 1.09-1.89-.02-3.34-1.92-4.43-3.61C-2.59 17.1-1.62 11.58 2.05 9.4c1.31-.78 3.04-1.21 4.6-1.21 1.65 0 3.02 1.14 4.43 1.14 1.36 0 2.2-1.14 4.17-1.14 1.49 0 3.07.81 4.38 2.2-3.85 2.11-3.23 7.59.31 7.98z"/></svg> Cadens Fitness on the App Store</a>
-        <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.shivoralabs.cadens" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(232,234,241,0.22);color:#f6f7fb;font-weight:600;text-decoration:none;"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M3.18 23.76a2 2 0 0 0 2.78-.78l9.7-16.8-2.2-2.2-10.28 17.8a2 2 0 0 0 0 2zm17.44-11.38-3.5-2-3.5 2 3.5 6.04 3.5-6.04zm-9-9-3.5 2 3.5 6.04L15.12 5.38l-3.5-2zM3.5 1.24a2 2 0 0 0-2 0 2 2 0 0 0-1 1.74v17.04l3.5-6.04-2.5-1.44V3.98l2 1.16 3.5-6.04A2 2 0 0 0 3.5 1.24z"/></svg> Cadens on Google Play</a>
+        <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.shivoralabs.cadens" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(232,234,241,0.22);color:#f6f7fb;font-weight:600;text-decoration:none;"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M6 3.5v17l14-8.5z"/></svg> Cadens on Google Play</a>
         <a class="btn-ghost" href="#features">See features ↓</a>
       </div>
       <div class="product-meta-links" style="margin-bottom: 12px;">
@@ -465,9 +471,10 @@
     </div>
     <div class="hero-visual">
       <div class="cadens-phone-frame">
-        <video class="cadens-video" autoplay muted loop playsinline preload="metadata" poster="../assets/cadens/cadens-logo-poster.jpg">
+        <video class="cadens-video" muted playsinline preload="auto" poster="../assets/cadens/cadens-logo-poster.jpg" aria-label="Cadens logo animation">
           <source src="../assets/cadens/cadens-logo-animation-web.mp4" type="video/mp4" />
         </video>
+        <img class="cadens-phone-screen" src="../assets/cadens/screens/01-home.jpg" alt="Cadens Home screen" loading="lazy" />
       </div>
     </div>
   </div>
@@ -499,32 +506,32 @@
 
   <div class="features-grid">
     <div class="feat-card">
-      <div class="feat-icon">🧠</div>
+      <div class="feat-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg></div>
       <h3>Adaptive Training Plans</h3>
       <p>Daily recovery check-ins feed an AI coach that reshuffles your week when you're sore, tired, or under the weather.</p>
     </div>
     <div class="feat-card">
-      <div class="feat-icon">📍</div>
+      <div class="feat-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
       <h3>GPS Activity Tracking</h3>
       <p>Accurate GPS for runs, walks, cycles, and hikes. Live pace, distance, and elevation — with auto-pause when you stop.</p>
     </div>
     <div class="feat-card">
-      <div class="feat-icon">⏱</div>
+      <div class="feat-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
       <h3>Interval Workouts</h3>
       <p>Build custom HIIT, Tabata, and rest-interval sequences with audio coaching cues and live countdown overlays.</p>
     </div>
     <div class="feat-card">
-      <div class="feat-icon">📊</div>
+      <div class="feat-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
       <h3>Weekly Progress Reports</h3>
       <p>Shareable weekly summaries with distance, calories, active minutes, and trend comparisons to the prior week.</p>
     </div>
     <div class="feat-card">
-      <div class="feat-icon">⌚</div>
+      <div class="feat-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M10 7l.7-4h2.6L14 7M10 17l.7 4h2.6L14 17"/></svg></div>
       <h3>Health Connect Sync</h3>
       <p>Reads steps, distance, calories, floors, and sleep from Health Connect — including Samsung Health and Fitbit data.</p>
     </div>
     <div class="feat-card">
-      <div class="feat-icon">🎽</div>
+      <div class="feat-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l4-1 3-4 4 2 7-2v5H3z"/><path d="M3 21h18"/></svg></div>
       <h3>Gear Tracker</h3>
       <p>Log shoes, vests, and equipment. Set mileage alerts so you know exactly when to replace your running shoes.</p>
     </div>
@@ -580,19 +587,19 @@
 
   <div class="unique-grid">
     <div class="unique-card">
-      <div class="emoji">🐾</div>
+      <div class="emoji"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="1.8"/><circle cx="12" cy="5.5" r="1.8"/><circle cx="17" cy="8" r="1.8"/><path d="M12 11c3 0 5.5 2.4 5.5 5 0 1.8-1.4 3-3.2 3-1 0-1.5-.4-2.3-.4s-1.3.4-2.3.4c-1.8 0-3.2-1.2-3.2-3 0-2.6 2.5-5 5.5-5z"/></svg></div>
       <h3>Dog Walk Mode</h3>
       <p>Tracks sniff stops, leash pull events, and walking rhythm — giving you a picture of how your dog is doing alongside your own activity data.</p>
       <span class="unique-tag">Only in Cadens</span>
     </div>
     <div class="unique-card">
-      <div class="emoji">🚜</div>
+      <div class="emoji"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4 0-7-3-7-8V5h8c3 0 6 2.5 6 6 0 5-3 10-7 10z"/><path d="M12 21c0-6 2-10 6-13"/></svg></div>
       <h3>Lawn Care Tracking</h3>
       <p>GPS-mapped coverage area, equipment profile (brand, model, fuel type), and calorie burn — so your yard work actually counts toward your weekly totals.</p>
       <span class="unique-tag">Only in Cadens</span>
     </div>
     <div class="unique-card">
-      <div class="emoji">🏃</div>
+      <div class="emoji"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></div>
       <h3>Treadmill Mode</h3>
       <p>Step-counted distance when GPS isn't available. Set your speed manually or let the pedometer handle it. Includes interval overlays and audio coaching.</p>
       <span class="unique-tag">New</span>
@@ -605,10 +612,10 @@
   <div class="invite-section">
     <span class="section-label">Now Available</span>
     <h2>Download Cadens free on iOS and Android</h2>
-    <p>Try the app free, report what feels off, and get credit for every piece of feedback that makes it into the product.</p>
+    <p>Cadens is live and free to download. Get it on the App Store or Google Play and start tracking today.</p>
     <div class="invite-actions">
       <a class="button primary" href="https://apps.apple.com/us/app/cadens-fitness/id6807950958" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:#e4c37f;color:#05060a;font-weight:600;text-decoration:none;"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M16.36 1.45c0 1.08-.44 2.11-1.16 2.89-.77.84-2.02 1.49-3.03 1.4-.12-1.03.43-2.13 1.12-2.88.77-.83 2.12-1.45 3.07-1.41zm3.58 16.92c-.61 1.4-.9 2.03-1.68 3.27-1.09 1.68-2.62 3.78-4.52 3.8-1.69.02-2.13-1.1-4.42-1.09-2.29.01-2.77 1.11-4.46 1.09-1.89-.02-3.34-1.92-4.43-3.61C-2.59 17.1-1.62 11.58 2.05 9.4c1.31-.78 3.04-1.21 4.6-1.21 1.65 0 3.02 1.14 4.43 1.14 1.36 0 2.2-1.14 4.17-1.14 1.49 0 3.07.81 4.38 2.2-3.85 2.11-3.23 7.59.31 7.98z"/></svg> Cadens Fitness on the App Store</a>
-      <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.shivoralabs.cadens" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(232,234,241,0.22);color:#f6f7fb;font-weight:600;text-decoration:none;"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M3.18 23.76a2 2 0 0 0 2.78-.78l9.7-16.8-2.2-2.2-10.28 17.8a2 2 0 0 0 0 2zm17.44-11.38-3.5-2-3.5 2 3.5 6.04 3.5-6.04zm-9-9-3.5 2 3.5 6.04L15.12 5.38l-3.5-2zM3.5 1.24a2 2 0 0 0-2 0 2 2 0 0 0-1 1.74v17.04l3.5-6.04-2.5-1.44V3.98l2 1.16 3.5-6.04A2 2 0 0 0 3.5 1.24z"/></svg> Cadens on Google Play</a>
+      <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.shivoralabs.cadens" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(232,234,241,0.22);color:#f6f7fb;font-weight:600;text-decoration:none;"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M6 3.5v17l14-8.5z"/></svg> Cadens on Google Play</a>
       <a class="btn-ghost" href="mailto:support@shivoralabs.com">
         Contact us
       </a>
@@ -648,20 +655,67 @@
     document.addEventListener("DOMContentLoaded", () => {
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const isTouchDevice = window.matchMedia("(pointer: coarse)").matches || ("ontouchstart" in window && navigator.maxTouchPoints > 0);
+      let lenis = null;
       if (!prefersReducedMotion && !isTouchDevice && typeof Lenis !== "undefined") {
-        const lenis = new Lenis({ smoothWheel: true, syncTouch: false });
+        lenis = new Lenis({ smoothWheel: true, syncTouch: false });
         const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
         requestAnimationFrame(raf);
       }
+      // One anchor system: land the section label 24px below the nav,
+      // identical for click, direct hash, and refresh.
+      const nav = document.querySelector("nav");
+      function scrollToAnchor(id, behavior) {
+        const target = document.querySelector(id);
+        if (!target) return;
+        const label = target.querySelector(".section-label") || target;
+        const offset = (nav ? nav.getBoundingClientRect().height : 57) + 24;
+        const top = Math.max(0, label.getBoundingClientRect().top + window.scrollY - offset);
+        if (lenis) lenis.scrollTo(top, { immediate: behavior === "auto" });
+        else window.scrollTo({ top, behavior: behavior || "smooth" });
+      }
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const id = a.getAttribute("href");
+          if (id.length > 1 && document.querySelector(id)) {
+            e.preventDefault();
+            history.pushState(null, "", id);
+            scrollToAnchor(id);
+          }
+        });
+      });
+      if (window.location.hash && document.querySelector(window.location.hash)) {
+        [80, 300, 800].forEach((ms) => setTimeout(() => scrollToAnchor(window.location.hash, "auto"), ms));
+        window.addEventListener("load", () => scrollToAnchor(window.location.hash, "auto"));
+      }
       const vid = document.querySelector(".cadens-video");
       if (vid) {
+        const frame = vid.closest(".cadens-phone-frame");
+        let timer = null, inView = false;
+        const showScreen = () => { if (frame) frame.classList.add("show-screen"); };
+        const playCycle = () => {
+          if (frame) frame.classList.remove("show-screen");
+          try { vid.currentTime = 0; } catch (e) {}
+          vid.play().catch(() => {});
+          clearTimeout(timer);
+          const dur = (vid.duration && isFinite(vid.duration)) ? vid.duration * 1000 : 4200;
+          timer = setTimeout(showScreen, Math.max(1200, dur - 150));
+        };
+        vid.addEventListener("ended", showScreen);
         if (prefersReducedMotion) {
-          vid.removeAttribute("autoplay");
-          vid.pause();
+          vid.pause(); showScreen();
         } else if ("IntersectionObserver" in window) {
           const obs = new IntersectionObserver((entries) => {
-            entries.forEach((e) => e.isIntersecting ? vid.play().catch(() => {}) : vid.pause());
-          }, { threshold: 0.15 });
+            entries.forEach((e) => {
+              if (e.isIntersecting && !inView) {
+                inView = true; playCycle();
+                timer = setTimeout(function loop(){ if(inView){ playCycle(); timer=setTimeout(loop,8200);} }, 8200);
+              } else if (!e.isIntersecting) {
+                inView = false; clearTimeout(timer); vid.pause();
+                if (frame) frame.classList.remove("show-screen");
+                try { vid.currentTime = 0; } catch (err) {}
+              }
+            });
+          }, { threshold: 0.25 });
           obs.observe(vid);
         }
       }

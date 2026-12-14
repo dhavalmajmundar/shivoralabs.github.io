@@ -532,3 +532,94 @@ section[id] {
 .wave-3 { animation-delay: 0.2s; }
 .wave-4 { animation-delay: 0.6s; }
 .wave-5 { animation-delay: 0.3s; }
+
+
+/* ============================================================
+   Step 13 (Muse direct fix): one anchor system + layout fixes
+   Loaded last on homepage and /cadens/, so these win.
+   ============================================================ */
+:root {
+  --header-h: 77px;          /* .nav min-height 76px + 1px border */
+  --anchor-gap: 24px;
+  --muted: #b8becd;          /* AA small text on near-black */
+}
+html { scroll-padding-top: calc(var(--header-h) + var(--anchor-gap)); }
+
+/* Header height must not change when .scrolled (was +20px padding,
+   which shifted every landing depending on scroll state). */
+.site-header.scrolled { padding-top: 0; padding-bottom: 0; }
+
+/* Anchored sections: no top padding stacking. JS targets the
+   eyebrow; scroll-margin below is the no-JS/native-hash fallback,
+   accounting for each section's eyebrow inset. */
+main > section[id], section[id] {
+  padding-top: 0 !important;
+  scroll-margin-top: calc(var(--header-h) + 9px);
+}
+#home { scroll-margin-top: calc(var(--header-h) + var(--anchor-gap)); }
+#about { scroll-margin-top: calc(var(--header-h) - 21px); }
+#contact { scroll-margin-top: calc(var(--header-h) - 9px); }
+.page-section { padding-bottom: 40px; }
+.section-head { padding-top: 0; border-top: 0; margin-bottom: 24px; }
+
+/* Reveal transform on the landing target added 24px to some gaps. */
+.section-head.reveal, .contact-wrap.reveal { transform: none; }
+
+/* Cadens panel fits first viewport at 1440x900 */
+.product-panel { padding: 22px; gap: 22px; }
+.product-visual {
+  display: flex; flex-direction: row; align-items: center;
+  justify-content: center; gap: 14px;
+  min-height: 0; padding: 18px;
+}
+.cadens-phone-frame { position: relative; width: 240px; flex: 0 0 auto; }
+.cadens-video { position: relative; z-index: 1; }
+.cadens-phone-screen {
+  position: absolute; inset: 8px; z-index: 2;
+  width: calc(100% - 16px); height: calc(100% - 16px);
+  object-fit: cover; border-radius: 20px;
+  opacity: 0; transition: opacity 0.6s ease; pointer-events: none;
+}
+.cadens-phone-frame.show-screen .cadens-phone-screen { opacity: 1; }
+.cadens-mini-screens { flex-direction: column; margin-top: 0; }
+.cadens-mini-screens img { width: 84px; }
+@media (prefers-reduced-motion: reduce) {
+  .cadens-phone-screen { transition: none; }
+}
+
+/* Pipeline: links pinned, no void */
+.coming-card { min-height: 0; }
+.coming-links-clean { margin-top: auto; }
+
+/* Process line behind opaque badges, clipped to badge centers */
+.process-grid-timeline::before {
+  z-index: 0; left: 30px; right: calc(25% - 38px);
+}
+.process-step { background: transparent; }
+.process-badge {
+  position: relative; z-index: 2;
+  background: #101210;
+}
+
+/* Contact: panels equal height, side content distributed */
+.contact-wrap { align-items: stretch; }
+.contact-side { justify-content: space-between; gap: 24px; }
+.contact-side dl { gap: 22px; }
+
+/* Assistant: pill hidden while panel open (JS toggles .is-open on
+   the widget; old rule waited for .assistant-panel.open, never set) */
+.assistant-widget.is-open .assistant-launcher { display: none; }
+.assistant-panel { bottom: 0; max-height: min(640px, calc(100vh - 44px)); }
+
+/* Cadens screenshot row: full container width */
+.cadens-screens-row {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(1320px, calc(100% - 48px));
+  max-width: none; padding: 24px 0 48px;
+}
+@media (max-width: 768px) {
+  .cadens-screens-row { display: flex; width: auto; padding: 16px 20px 36px; }
+  .cadens-phone-frame { width: min(240px, 72vw); }
+  .product-visual { flex-direction: column; }
+  .cadens-mini-screens { flex-direction: row; }
+}

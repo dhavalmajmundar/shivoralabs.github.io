@@ -481,6 +481,17 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Step 13: gold palette, blended logo, AA muted, header match */
+    :root { --muted: #c9cdd6; --teal: #e4c37f; --mint: #e4c37f; }
+    .brand { text-transform: none; letter-spacing: 0; }
+    .eyebrow { border-color: rgba(228,195,127,0.34); background: rgba(228,195,127,0.08); color: #f0d78c; }
+    .hero { padding-top: 40px; align-items: start; }
+    .hero-card { padding: 24px; background: linear-gradient(145deg, rgba(24,24,24,0.96), rgba(13,13,13,0.74)); }
+    .hero-logo { mix-blend-mode: screen; border-radius: 12px; margin: 0 auto 18px; }
+    .navlinks a:hover, .toc a:hover { color: #f0d78c; }
+    .toc a.active { background: #e4c37f; }
+    .quick a:hover { border-color: rgba(228,195,127,0.4); background: rgba(228,195,127,0.07); }
   </style>
 </head>
 <body>
