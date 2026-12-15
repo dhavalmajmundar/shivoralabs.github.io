@@ -162,25 +162,27 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Cadens phone: complete poster first paint; on entering view restart
-  // the logo animation from frame 0, then crossfade to the Home
-  // screenshot, hold, and loop. Never a half-drawn first frame.
+  // Cadens phone: screenshot first paint; in-view 900ms -> logo
+  // video visible -> crossfade back to screenshot -> loop ~8s.
   const cadensVideo = document.querySelector(".cadens-video");
   if (cadensVideo) {
     const frame = cadensVideo.closest(".cadens-phone-frame");
-    let cycleTimer = null;
+    let timers = [], inView = false;
+    const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
     const showScreenshot = () => { if (frame) { frame.classList.remove("video-playing"); frame.classList.add("show-screen"); } };
+    const showVideo = () => { if (frame) { frame.classList.remove("show-screen"); frame.classList.add("video-playing"); } };
     const playCycle = () => {
-      // Screenshot first (complete first impression), then logo
-      // animation from frame 0, then crossfade back to screenshot.
+      if (!inView) return;
       showScreenshot();
-      window.clearTimeout(cycleTimer);
-      cycleTimer = window.setTimeout(() => {
+      later(() => {
+        if (!inView) return;
         try { cadensVideo.currentTime = 0; } catch (e) {}
-        cadensVideo.play().then(() => { if (frame) frame.classList.add("video-playing"); }).catch(() => {});
+        cadensVideo.play().then(showVideo).catch(showScreenshot);
         const dur = (cadensVideo.duration && isFinite(cadensVideo.duration)) ? cadensVideo.duration * 1000 : 4200;
-        cycleTimer = window.setTimeout(showScreenshot, Math.max(1200, dur - 150));
+        later(showScreenshot, Math.max(1200, dur - 150));
       }, 900);
+      later(playCycle, 8200);
     };
     cadensVideo.addEventListener("ended", showScreenshot);
     if (prefersReducedMotion) {
@@ -188,31 +190,18 @@ document.addEventListener("DOMContentLoaded", () => {
       cadensVideo.pause();
       showScreenshot();
     } else if ("IntersectionObserver" in window) {
-      let inView = false;
-      const videoObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && !inView) {
-              inView = true;
-              playCycle();
-              cycleTimer = window.setTimeout(function loop() {
-                if (!inView) return;
-                playCycle();
-                cycleTimer = window.setTimeout(loop, 8200);
-              }, 8200);
-            } else if (!entry.isIntersecting) {
-              inView = false;
-              window.clearTimeout(cycleTimer);
-              cadensVideo.pause();
-              if (frame) { frame.classList.remove("video-playing"); frame.classList.add("show-screen"); }
-              try { cadensVideo.currentTime = 0; } catch (e) {}
-            }
-          });
-        },
-        { threshold: 0.25 }
-      );
+      const videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !inView) {
+            inView = true; playCycle();
+          } else if (!entry.isIntersecting && inView) {
+            inView = false; clearTimers(); cadensVideo.pause(); showScreenshot();
+            try { cadensVideo.currentTime = 0; } catch (e) {}
+          }
+        });
+      }, { threshold: 0.25 });
       videoObserver.observe(cadensVideo);
-    }
+    } else { showScreenshot(); }
   }
 
   // Keep in-page navigation landing positions consistent with the sticky header.

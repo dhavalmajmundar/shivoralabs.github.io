@@ -366,10 +366,13 @@
     }
 
     /* ── BETA INVITE ─────────────────────────────────────────────────────── */
+    /* Extra bottom room so #beta eyebrow can land at header+24
+       instead of bottom-clamping ~203px low (page ran out of scroll). */
+    #beta { padding-bottom: 140px; }
     .invite-section {
       max-width: 640px;
       margin: 0 auto;
-      padding: 0 24px 64px;
+      padding: 0 24px 112px;
       text-align: center;
     }
     .invite-section .section-label { display: block; text-align: center; }
@@ -423,7 +426,7 @@
       .invite-section { padding: 0 20px 56px; }
     }
   </style>
-  <link rel="stylesheet" href="../animations.css?v=20261214-15" />
+  <link rel="stylesheet" href="../animations.css?v=20261214-16" />
 </head>
 <body>
 
@@ -559,9 +562,9 @@
       </div>
       <div class="screenshot-item">
         <div class="screenshot-frame">
-          <img src="assets/screenshot_3_workouts.png" alt="Activity tracking" loading="lazy" />
+          <img src="../assets/cadens/screens/02-track.jpg" alt="Cadens Track screen — choose Walk, Run, Cycling, Swimming, Hiking and more" loading="lazy" />
         </div>
-        <div class="screenshot-label">Activity tracking</div>
+        <div class="screenshot-label">Track activities</div>
       </div>
       <div class="screenshot-item">
         <div class="screenshot-frame">
@@ -704,17 +707,22 @@
       const vid = document.querySelector(".cadens-video");
       if (vid) {
         const frame = vid.closest(".cadens-phone-frame");
-        let timer = null, inView = false;
+        let timers = [], inView = false;
+        const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+        const later = (fn, ms) => timers.push(setTimeout(fn, ms));
         const showScreen = () => { if (frame) { frame.classList.remove("video-playing"); frame.classList.add("show-screen"); } };
+        const showVideo = () => { if (frame) { frame.classList.remove("show-screen"); frame.classList.add("video-playing"); } };
         const playCycle = () => {
+          if (!inView) return;
           showScreen();
-          clearTimeout(timer);
-          timer = setTimeout(() => {
+          later(() => {
+            if (!inView) return;
             try { vid.currentTime = 0; } catch (e) {}
-            vid.play().then(() => { if (frame) frame.classList.add("video-playing"); }).catch(() => {});
+            vid.play().then(showVideo).catch(showScreen);
             const dur = (vid.duration && isFinite(vid.duration)) ? vid.duration * 1000 : 4200;
-            timer = setTimeout(showScreen, Math.max(1200, dur - 150));
+            later(showScreen, Math.max(1200, dur - 150));
           }, 900);
+          later(playCycle, 8200);
         };
         vid.addEventListener("ended", showScreen);
         if (prefersReducedMotion) {
@@ -724,16 +732,14 @@
             entries.forEach((e) => {
               if (e.isIntersecting && !inView) {
                 inView = true; playCycle();
-                timer = setTimeout(function loop(){ if(inView){ playCycle(); timer=setTimeout(loop,8200);} }, 8200);
-              } else if (!e.isIntersecting) {
-                inView = false; clearTimeout(timer); vid.pause();
-                if (frame) { frame.classList.remove("video-playing"); frame.classList.add("show-screen"); }
+              } else if (!e.isIntersecting && inView) {
+                inView = false; clearTimers(); vid.pause(); showScreen();
                 try { vid.currentTime = 0; } catch (err) {}
               }
             });
           }, { threshold: 0.25 });
           obs.observe(vid);
-        }
+        } else { showScreen(); }
       }
     });
   </script>

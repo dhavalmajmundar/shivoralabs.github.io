@@ -651,8 +651,10 @@ main > section[id], section[id] {
   object-fit: cover; object-position: center top; border-radius: 22px;
   opacity: 1; transition: opacity 0.6s ease; pointer-events: none;
 }
-.cadens-phone-frame.video-playing .cadens-phone-screen { opacity: 0; }
 .cadens-phone-frame.show-screen .cadens-phone-screen { opacity: 1; }
+/* video-playing last + higher specificity: wins even if both classes present */
+.cadens-phone-frame.video-playing .cadens-phone-screen,
+.cadens-phone-frame.video-playing.show-screen .cadens-phone-screen { opacity: 0; }
 /* Mini screens removed from homepage panel: duplicate of the
    crossfade + screenshot row, and their column truncated panel. */
 .cadens-mini-screens { display: none !important; }
