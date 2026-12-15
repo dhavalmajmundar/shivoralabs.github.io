@@ -426,7 +426,7 @@
       .invite-section { padding: 0 20px 56px; }
     }
   </style>
-  <link rel="stylesheet" href="../animations.css?v=20261214-17" />
+  <link rel="stylesheet" href="../animations.css?v=20261214-18" />
 </head>
 <body>
 
@@ -473,11 +473,12 @@
       <p class="hero-note">Free to download. <a href="#beta">Join before Dec 31, 2026 and become a founding member.</a></p>
     </div>
     <div class="hero-visual">
-      <div class="cadens-phone-frame">
+      <div class="cadens-phone-frame show-home">
         <video class="cadens-video" muted playsinline preload="auto" poster="../assets/cadens/cadens-logo-poster.jpg" aria-label="Cadens logo animation">
           <source src="../assets/cadens/cadens-logo-animation-web.mp4" type="video/mp4" />
         </video>
-        <img class="cadens-phone-screen" src="../assets/cadens/screens/01-home.jpg" alt="Cadens Home screen" loading="lazy" />
+        <img class="cadens-phone-screen cadens-phone-screen-home" src="../assets/cadens/screens/01-home.jpg" alt="Cadens Home screen" loading="lazy" />
+        <img class="cadens-phone-screen cadens-phone-screen-track" src="../assets/cadens/screens/02-track.jpg" alt="Cadens Track screen" loading="lazy" />
       </div>
     </div>
   </div>
@@ -704,42 +705,53 @@
         [80, 300, 800].forEach((ms) => setTimeout(() => scrollToAnchor(window.location.hash, "auto"), ms));
         window.addEventListener("load", () => scrollToAnchor(window.location.hash, "auto"));
       }
+      // Phone cycle: Home (2.2s) -> logo video (full) -> Track
+      // (2.2s) -> repeat while in view. Mutually exclusive states.
       const vid = document.querySelector(".cadens-video");
       if (vid) {
         const frame = vid.closest(".cadens-phone-frame");
         let timers = [], inView = false;
         const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
         const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-        const showScreen = () => { if (frame) { frame.classList.remove("video-playing"); frame.classList.add("show-screen"); } };
-        const showVideo = () => { if (frame) { frame.classList.remove("show-screen"); frame.classList.add("video-playing"); } };
+        const setState = (state) => {
+          if (!frame) return;
+          frame.classList.remove("show-home", "video-playing", "show-track", "show-screen");
+          frame.classList.add(state);
+        };
+        const showHome = () => setState("show-home");
+        const showVideo = () => setState("video-playing");
+        const showTrack = () => setState("show-track");
         const playCycle = () => {
           if (!inView) return;
-          showScreen();
+          showHome();
           later(() => {
             if (!inView) return;
             try { vid.currentTime = 0; } catch (e) {}
-            vid.play().then(showVideo).catch(showScreen);
-            const dur = (vid.duration && isFinite(vid.duration)) ? vid.duration * 1000 : 4200;
-            later(showScreen, Math.max(1200, dur - 150));
-          }, 900);
-          later(playCycle, 8200);
+            const dur = (vid.duration && isFinite(vid.duration))
+              ? vid.duration * 1000 : 4200;
+            vid.play().then(showVideo).catch(showTrack);
+            later(() => { if (inView) showTrack(); }, Math.max(1200, dur - 150));
+            later(playCycle, Math.max(1200, dur - 150) + 2200);
+          }, 2200);
         };
-        vid.addEventListener("ended", showScreen);
+        vid.addEventListener("ended", () => {
+          if (inView && frame && frame.classList.contains("video-playing")) showTrack();
+        });
         if (prefersReducedMotion) {
-          vid.pause(); showScreen();
+          vid.pause(); showHome();
         } else if ("IntersectionObserver" in window) {
           const obs = new IntersectionObserver((entries) => {
             entries.forEach((e) => {
               if (e.isIntersecting && !inView) {
                 inView = true; playCycle();
               } else if (!e.isIntersecting && inView) {
-                inView = false; clearTimers(); vid.pause(); showScreen();
+                inView = false; clearTimers(); vid.pause(); showHome();
                 try { vid.currentTime = 0; } catch (err) {}
               }
             });
           }, { threshold: 0.25 });
           obs.observe(vid);
-        } else { showScreen(); }
+        } else { showHome(); }
       }
     });
   </script>

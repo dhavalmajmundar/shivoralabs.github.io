@@ -748,3 +748,39 @@ main > section[id], section[id] {
 #contact {
   scroll-margin-top: calc(var(--header-h) + var(--anchor-gap));
 }
+
+/* ============================================================
+   Step 18: phone cycle showcases Home -> logo video -> Track.
+   Two layered screenshots, mutually exclusive frame states
+   show-home / video-playing / show-track, 0.6s crossfade.
+   Width !important overrides legacy styles.css
+   `.product-visual img { width: min(136px,30vw) !important }`
+   for BOTH screenshot imgs (homepage + Cadens hero).
+   ============================================================ */
+.product-visual .cadens-phone-screen,
+.hero-visual .cadens-phone-screen,
+.cadens-phone-frame .cadens-phone-screen {
+  position: absolute; inset: 8px; z-index: 2;
+  width: calc(100% - 16px) !important; height: calc(100% - 16px);
+  object-fit: cover; object-position: center top; border-radius: 22px;
+  opacity: 0; transition: opacity 0.6s ease; pointer-events: none;
+}
+/* First paint / show-home: Home complete, Track hidden. */
+.cadens-phone-frame.show-home .cadens-phone-screen-home,
+.cadens-phone-frame:not(.video-playing):not(.show-track) .cadens-phone-screen-home {
+  opacity: 1;
+}
+.cadens-phone-frame.show-home .cadens-phone-screen-track { opacity: 0; }
+/* Logo video state: both screenshots faded out. */
+.cadens-phone-frame.video-playing .cadens-phone-screen-home,
+.cadens-phone-frame.video-playing .cadens-phone-screen-track {
+  opacity: 0;
+}
+/* Track state. */
+.cadens-phone-frame.show-track .cadens-phone-screen-track { opacity: 1; }
+.cadens-phone-frame.show-track .cadens-phone-screen-home { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .cadens-phone-frame .cadens-phone-screen { transition: none; }
+  .cadens-phone-frame .cadens-phone-screen-home { opacity: 1 !important; }
+  .cadens-phone-frame .cadens-phone-screen-track { opacity: 0 !important; }
+}
