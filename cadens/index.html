@@ -426,7 +426,7 @@
       .invite-section { padding: 0 20px 56px; }
     }
   </style>
-  <link rel="stylesheet" href="../animations.css?v=20261214-18" />
+  <link rel="stylesheet" href="../animations.css?v=20261214-19" />
 </head>
 <body>
 
@@ -479,6 +479,7 @@
         </video>
         <img class="cadens-phone-screen cadens-phone-screen-home" src="../assets/cadens/screens/01-home.jpg" alt="Cadens Home screen" loading="lazy" />
         <img class="cadens-phone-screen cadens-phone-screen-track" src="../assets/cadens/screens/02-track.jpg" alt="Cadens Track screen" loading="lazy" />
+        <img class="cadens-phone-screen cadens-phone-screen-weekly" src="../assets/cadens/screens/03-weekly.jpg" alt="Cadens Weekly Report screen" loading="lazy" />
       </div>
     </div>
   </div>
@@ -705,8 +706,9 @@
         [80, 300, 800].forEach((ms) => setTimeout(() => scrollToAnchor(window.location.hash, "auto"), ms));
         window.addEventListener("load", () => scrollToAnchor(window.location.hash, "auto"));
       }
-      // Phone cycle: Home (2.2s) -> logo video (full) -> Track
-      // (2.2s) -> repeat while in view. Mutually exclusive states.
+      // Phone cycle: Home (2.2s) -> Track (2.2s) -> Weekly Report
+      // (2.2s) -> logo video (full) -> repeat while in view.
+      // Mutually exclusive states.
       const vid = document.querySelector(".cadens-video");
       if (vid) {
         const frame = vid.closest(".cadens-phone-frame");
@@ -715,27 +717,29 @@
         const later = (fn, ms) => timers.push(setTimeout(fn, ms));
         const setState = (state) => {
           if (!frame) return;
-          frame.classList.remove("show-home", "video-playing", "show-track", "show-screen");
+          frame.classList.remove("show-home", "show-track", "show-weekly", "video-playing", "show-screen");
           frame.classList.add(state);
         };
         const showHome = () => setState("show-home");
-        const showVideo = () => setState("video-playing");
         const showTrack = () => setState("show-track");
+        const showWeekly = () => setState("show-weekly");
+        const showVideo = () => setState("video-playing");
         const playCycle = () => {
           if (!inView) return;
           showHome();
+          later(() => { if (inView) showTrack(); }, 2200);
+          later(() => { if (inView) showWeekly(); }, 4400);
           later(() => {
             if (!inView) return;
             try { vid.currentTime = 0; } catch (e) {}
             const dur = (vid.duration && isFinite(vid.duration))
               ? vid.duration * 1000 : 4200;
-            vid.play().then(showVideo).catch(showTrack);
-            later(() => { if (inView) showTrack(); }, Math.max(1200, dur - 150));
-            later(playCycle, Math.max(1200, dur - 150) + 2200);
-          }, 2200);
+            vid.play().then(showVideo).catch(showHome);
+            later(playCycle, Math.max(1200, dur - 150));
+          }, 6600);
         };
         vid.addEventListener("ended", () => {
-          if (inView && frame && frame.classList.contains("video-playing")) showTrack();
+          if (inView && frame && frame.classList.contains("video-playing")) playCycle();
         });
         if (prefersReducedMotion) {
           vid.pause(); showHome();

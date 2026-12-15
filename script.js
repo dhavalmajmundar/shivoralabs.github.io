@@ -162,10 +162,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Cadens phone cycle: Home screenshot (2.2s) -> logo animation
-  // video (full) -> Track screenshot (2.2s) -> repeat, while in
-  // view. States show-home / video-playing / show-track are
-  // mutually exclusive; first paint is the complete Home screen.
+  // Cadens phone cycle: Home (2.2s) -> Track (2.2s) -> Weekly
+  // Report (2.2s) -> logo animation video (full) -> repeat, while
+  // in view. States show-home / show-track / show-weekly /
+  // video-playing mutually exclusive; first paint complete Home.
   const cadensVideo = document.querySelector(".cadens-video");
   if (cadensVideo) {
     const frame = cadensVideo.closest(".cadens-phone-frame");
@@ -174,27 +174,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const later = (fn, ms) => timers.push(setTimeout(fn, ms));
     const setState = (state) => {
       if (!frame) return;
-      frame.classList.remove("show-home", "video-playing", "show-track", "show-screen");
+      frame.classList.remove("show-home", "show-track", "show-weekly", "video-playing", "show-screen");
       frame.classList.add(state);
     };
     const showHome = () => setState("show-home");
-    const showVideo = () => setState("video-playing");
     const showTrack = () => setState("show-track");
+    const showWeekly = () => setState("show-weekly");
+    const showVideo = () => setState("video-playing");
     const playCycle = () => {
       if (!inView) return;
       showHome();
+      later(() => { if (inView) showTrack(); }, 2200);
+      later(() => { if (inView) showWeekly(); }, 4400);
       later(() => {
         if (!inView) return;
         try { cadensVideo.currentTime = 0; } catch (e) {}
         const dur = (cadensVideo.duration && isFinite(cadensVideo.duration))
           ? cadensVideo.duration * 1000 : 4200;
-        cadensVideo.play().then(showVideo).catch(showTrack);
-        later(() => { if (inView) showTrack(); }, Math.max(1200, dur - 150));
-        later(playCycle, Math.max(1200, dur - 150) + 2200);
-      }, 2200);
+        cadensVideo.play().then(showVideo).catch(showHome);
+        later(playCycle, Math.max(1200, dur - 150));
+      }, 6600);
     };
     cadensVideo.addEventListener("ended", () => {
-      if (inView && frame && frame.classList.contains("video-playing")) showTrack();
+      if (inView && frame && frame.classList.contains("video-playing")) playCycle();
     });
     if (prefersReducedMotion) {
       cadensVideo.removeAttribute("autoplay");

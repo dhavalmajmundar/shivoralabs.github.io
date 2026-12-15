@@ -784,3 +784,22 @@ main > section[id], section[id] {
   .cadens-phone-frame .cadens-phone-screen-home { opacity: 1 !important; }
   .cadens-phone-frame .cadens-phone-screen-track { opacity: 0 !important; }
 }
+
+/* ============================================================
+   Step 19: phone cycle order Home -> Track -> Weekly Report
+   -> logo video. Adds show-weekly state; weekly img layered
+   same as home/track (width !important in Step 18 block
+   already covers all .cadens-phone-screen imgs, incl. weekly,
+   overriding legacy 136px rule on homepage + Cadens hero).
+   ============================================================ */
+.cadens-phone-frame.show-home .cadens-phone-screen-weekly,
+.cadens-phone-frame.show-track .cadens-phone-screen-weekly,
+.cadens-phone-frame.video-playing .cadens-phone-screen-weekly { opacity: 0; }
+.cadens-phone-frame.show-weekly .cadens-phone-screen-weekly { opacity: 1; }
+.cadens-phone-frame.show-weekly .cadens-phone-screen-home,
+.cadens-phone-frame.show-weekly .cadens-phone-screen-track { opacity: 0; }
+/* First paint fallback must not show Home during weekly state. */
+.cadens-phone-frame:not(.video-playing):not(.show-track):not(.show-weekly) .cadens-phone-screen-home { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .cadens-phone-frame .cadens-phone-screen-weekly { opacity: 0 !important; }
+}
