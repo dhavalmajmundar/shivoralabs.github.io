@@ -735,3 +735,16 @@ main > section[id], section[id] {
   .footer-bottom .footer-legal,
   .footer-bottom .back-to-top { justify-self: start; }
 }
+
+/* ============================================================
+   Step 17: Contact card top edge lands at header + 24px.
+   #contact section has padding-top:0 and .contact-wrap is
+   its first child, so section top == card top; native/hash
+   fallback scroll-margin header+24 therefore lands the card
+   edge (not the in-card kicker) with visible space below
+   the header, matching other sections. JS mirrors this by
+   targeting .contact-wrap for #contact.
+   ============================================================ */
+#contact {
+  scroll-margin-top: calc(var(--header-h) + var(--anchor-gap));
+}

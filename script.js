@@ -219,11 +219,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     target.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
     if (target.classList.contains("reveal")) target.classList.add("is-visible");
-    const visibleTarget = target.querySelector(".section-kicker, .eyebrow") || target;
-    // One formula for every section, Contact included: the
-    // eyebrow/kicker lands exactly header-height + 24px.
-    // (Contact's kicker is inside the padded card; targeting
-    // the kicker itself absorbs that inset.)
+    // Landing element: the eyebrow/kicker for open sections,
+    // but the card wrap for Contact. Contact's kicker sits
+    // inside the padded card (~32-48px inset); landing the
+    // kicker at header+24 pushed the card's top edge up
+    // under/behind the header with no visible space. Landing
+    // the card top edge at header+24 matches the other
+    // sections visually; the kicker then sits inside the
+    // card below it. Settle correction below measures this
+    // same visibleTarget, so it cannot pull back to kicker.
+    const visibleTarget = targetId === "#contact"
+      ? (target.querySelector(".contact-wrap") || target)
+      : (target.querySelector(".section-kicker, .eyebrow") || target);
     const landingTop = () => {
       const headerHeight = header ? header.getBoundingClientRect().height : 0;
       return visibleTarget.getBoundingClientRect().top + window.scrollY - (headerHeight + 24);
