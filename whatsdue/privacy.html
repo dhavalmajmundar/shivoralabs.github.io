@@ -5,31 +5,48 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>What's Due — Privacy Policy</title>
   <style>
-    body{font-family:system-ui,-apple-system,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#26352f;background:#f7f4ed}
+    body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#26352f;background:#f7f4ed}
     h1,h2{color:#2f6b52}
+    table{width:100%;border-collapse:collapse;margin:12px 0;background:#fffdf8}
+    th,td{border:1px solid #dfe5dd;padding:10px;text-align:left;font-size:.95rem}
+    th{background:#dceee2;color:#26352f}
   </style>
 </head>
 <body>
   <h1>What's Due — Privacy Policy</h1>
-  <p><strong>Effective Date:</strong> December 18, 2026</p>
-  <p>What's Due ("the App") is built by Shivora Labs to keep your personal paperwork private on your device.</p>
+  <p><strong>Effective Date:</strong> December 18, 2026<br>
+  <strong>Developer:</strong> Shivora Labs LLC (<a href="mailto:support@shivoralabs.com">support@shivoralabs.com</a>)</p>
 
-  <h2>1. Documents &amp; Photos Stay Local</h2>
-  <p>All scanned letters, bills, PDFs, coupons, due dates, payment addresses, and images remain <strong>locally on your device</strong>. They are never uploaded to our servers.</p>
+  <h2>1. Data Collected vs. Local-Only Data</h2>
+  <table>
+    <tr><th>Data Type</th><th>Collected / Synced?</th><th>Purpose</th></tr>
+    <tr><td>Email address</td><td>Yes (if signed in)</td><td>Account authentication &amp; password reset</td></tr>
+    <tr><td>App settings &amp; biometric preference</td><td>Yes (if signed in)</td><td>Sync reminder defaults, theme, and lock preference</td></tr>
+    <tr><td>Documents, bills, PDFs, photos, addresses, amounts</td><td><strong>No — Local only</strong></td><td>Stored only on your device; never uploaded</td></tr>
+  </table>
 
-  <h2>2. On-Device Processing</h2>
-  <p>Text recognition (OCR) and barcode scanning run 100% on-device using Google ML Kit.</p>
+  <h2>2. Permissions</h2>
+  <ul>
+    <li><strong>Camera:</strong> Capture photos of paper bills, letters, and barcodes.</li>
+    <li><strong>Photos / Media (opt-in):</strong> Used only when you tap <em>Scan photos</em> to find bills or offers in your gallery.</li>
+    <li><strong>Notifications:</strong> Deliver scheduled due-date reminders.</li>
+    <li><strong>Biometric:</strong> Optional fingerprint / Face ID app-open lock; biometric data never leaves your device.</li>
+  </ul>
 
-  <h2>3. Account &amp; Settings Sync</h2>
-  <p>If you create an account, we store your email address, app settings (name, household name, reminder defaults, theme), and biometric-lock preference in Supabase solely to keep your preferences across sessions.</p>
+  <h2>3. Third-Party Services</h2>
+  <ul>
+    <li><strong>Supabase:</strong> Authentication and synced app preferences.</li>
+    <li><strong>Google ML Kit:</strong> 100% on-device OCR and barcode scanning.</li>
+    <li><strong>Google Play Billing:</strong> Handles optional Pro upgrades; Shivora Labs LLC never sees or stores your payment card details.</li>
+  </ul>
 
-  <h2>4. No Ads or Trackers</h2>
-  <p>The App contains no third-party advertising SDKs, no analytics trackers, and does not sell or share your data.</p>
+  <h2>4. Retention, Deletion &amp; User Rights</h2>
+  <p>You can delete your account and synced preferences anytime in the app under <strong>Settings &gt; Danger zone &gt; Delete account</strong>, or see our <a href="delete-account.html">Account Deletion page</a>. You may also email <a href="mailto:support@shivoralabs.com">support@shivoralabs.com</a> to request access, correction, or deletion (processed within 7 business days). Local documents are removed when you delete them or uninstall the app.</p>
 
-  <h2>5. Account Deletion</h2>
-  <p>You can permanently delete your account and synced preferences anytime inside the App under <strong>Settings &gt; Danger zone &gt; Delete account</strong>. See our <a href="delete-account.html">Account Deletion page</a> for details.</p>
+  <h2>5. Security &amp; Children</h2>
+  <p>Account and settings data are transmitted over HTTPS/TLS. Local documents are stored in app-private device storage. What's Due is not directed to children under 13.</p>
 
-  <h2>6. Contact</h2>
-  <p>Questions? Contact <a href="mailto:support@shivoralabs.com">support@shivoralabs.com</a>.</p>
+  <h2>6. Policy Changes</h2>
+  <p>Updates to this policy will be posted on this page with an updated effective date.</p>
 </body>
 </html>
