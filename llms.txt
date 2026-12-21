@@ -1,0 +1,16 @@
+# Shivora Labs LLC
+
+> Shivora Labs LLC is an independent software studio in Harrisburg, NC. Owner: Preksha. Developer: Dhaval.
+
+## What We Do
+- **Cadens (Cadens Fitness):** GPS run & walk tracker with 1-tap shoe mileage tracking (know when your shoes are done, around 300 miles) and Health Connect sync. Live on iOS and Android.
+- **Missed-Call Follow-Up System:** Installed for local home-services businesses so jobs are not lost to missed calls and slow follow-up. Includes missed-call text-back within a minute, instant first reply with booking link, quote follow-ups (day 1/3/7), appointment reminders, review requests, and a weekly one-page report. Starts with a free missed-call audit.
+- **What's Due:** In development. Turns paper bills and letters into one confirmed next action with reminders.
+
+## Key URLs
+- Homepage: https://shivoralabs.com/
+- Cadens: https://shivoralabs.com/cadens/
+- Cadens User Guide: https://shivoralabs.com/cadens/guide/
+- Cadens on the App Store: https://apps.apple.com/us/app/cadens-fitness/id6807950958
+- Cadens on Google Play: https://play.google.com/store/apps/details?id=com.shivoralabs.cadens
+- Contact / Free Missed-Call Audit: https://shivoralabs.com/#contact
