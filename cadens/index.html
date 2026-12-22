@@ -427,19 +427,21 @@
       .invite-section { padding: 0 20px 56px; }
     }
   </style>
-  <link rel="stylesheet" href="../animations.css?v=20261221-22" />
+  <link rel="stylesheet" href="../animations.css?v=20261221-23" />
   <style>
-    .hero-actions .button, .cta-actions .button { min-width: 240px; justify-content: center; }
-    #beta { padding-bottom: 48px !important; }
-    footer { border-top: none !important; padding-top: 32px !important; }
-    .hero-actions, .download-actions, .beta-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .hero-actions, .cta-actions, .download-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .hero-actions a[href*="apps.apple"], .hero-actions a[href*="play.google"],
     #beta a[href*="apps.apple"], #beta a[href*="play.google"] {
-      min-width: 260px !important;
+      width: 300px !important;
+      flex: 0 0 300px !important;
       justify-content: center !important;
+      box-sizing: border-box !important;
     }
     .screenshot-frame img { aspect-ratio: 9 / 19.5 !important; object-fit: cover !important; }
-    #beta { padding-top: 48px !important; padding-bottom: 32px !important; }
+    .invite-section { max-width: 860px !important; padding-bottom: 32px !important; }
+    #beta { min-height: auto !important; padding-top: 40px !important; padding-bottom: 24px !important; }
+    .reward-note { margin-bottom: 0 !important; }
+    footer { border-top: none !important; margin-top: 0 !important; padding-top: 24px !important; }
   </style>
 </head>
 <body>
@@ -477,9 +479,9 @@
       <div class="hero-actions">
         <a class="button primary" href="https://apps.apple.com/us/app/cadens-fitness/id6807950958" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:#e4c37f;color:#05060a;font-weight:600;text-decoration:none;"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M16.36 1.45c0 1.08-.44 2.11-1.16 2.89-.77.84-2.02 1.49-3.03 1.4-.12-1.03.43-2.13 1.12-2.88.77-.83 2.12-1.45 3.07-1.41zm3.58 16.92c-.61 1.4-.9 2.03-1.68 3.27-1.09 1.68-2.62 3.78-4.52 3.8-1.69.02-2.13-1.1-4.42-1.09-2.29.01-2.77 1.11-4.46 1.09-1.89-.02-3.34-1.92-4.43-3.61C-2.59 17.1-1.62 11.58 2.05 9.4c1.31-.78 3.04-1.21 4.6-1.21 1.65 0 3.02 1.14 4.43 1.14 1.36 0 2.2-1.14 4.17-1.14 1.49 0 3.07.81 4.38 2.2-3.85 2.11-3.23 7.59.31 7.98z"/></svg> Cadens Fitness on the App Store</a>
         <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.shivoralabs.cadens" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid rgba(232,234,241,0.22);color:#f6f7fb;font-weight:600;text-decoration:none;"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M6 3.5v17l14-8.5z"/></svg> Cadens on Google Play</a>
-        <a class="btn-ghost" href="#features">See features ↓</a>
       </div>
       <div class="product-meta-links" style="margin-bottom: 12px;">
+        <a href="#features">See features ↓</a>
         <a href="guide/">User Guide</a>
         <a href="privacy/">Privacy Policy</a>
         <a href="terms/">Terms and Safety</a>
