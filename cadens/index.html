@@ -427,11 +427,19 @@
       .invite-section { padding: 0 20px 56px; }
     }
   </style>
-  <link rel="stylesheet" href="../animations.css?v=20261221-21" />
+  <link rel="stylesheet" href="../animations.css?v=20261221-22" />
   <style>
     .hero-actions .button, .cta-actions .button { min-width: 240px; justify-content: center; }
     #beta { padding-bottom: 48px !important; }
-    footer { border-top: none !important; }
+    footer { border-top: none !important; padding-top: 32px !important; }
+    .hero-actions, .download-actions, .beta-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .hero-actions a[href*="apps.apple"], .hero-actions a[href*="play.google"],
+    #beta a[href*="apps.apple"], #beta a[href*="play.google"] {
+      min-width: 260px !important;
+      justify-content: center !important;
+    }
+    .screenshot-frame img { aspect-ratio: 9 / 19.5 !important; object-fit: cover !important; }
+    #beta { padding-top: 48px !important; padding-bottom: 32px !important; }
   </style>
 </head>
 <body>
