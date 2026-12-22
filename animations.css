@@ -67,6 +67,9 @@ h2 {
 
 .hero-line {
   display: block;
+  padding-left: 0.25em;
+  margin-left: -0.25em;
+  overflow: visible;
 }
 
 .hero-gold-line {
