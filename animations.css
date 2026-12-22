@@ -1,7 +1,7 @@
 /* Step 3: Premium Hero & Nav Polish */
 .hero {
   position: relative;
-  overflow: hidden;
+  overflow: visible !important;
 }
 
 .hero > * {
