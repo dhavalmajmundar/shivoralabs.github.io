@@ -44,8 +44,20 @@
 }
 
 .hero h1,
-.section-head h2 {
+.section-head h2,
+.contact-card h1,
+.contact-hero h1,
+h1,
+h2 {
   line-height: 1.12;
+  padding-left: 0.08em;
+  margin-left: -0.08em;
+  overflow: visible !important;
+}
+
+.contact-card h1,
+.contact-hero h1 {
+  max-width: 14ch;
 }
 
 .hero-line-mask {
@@ -379,7 +391,7 @@ section[id] {
 /* Step 6 Addendum: Cadens App Screenshot Row */
 .cadens-screens-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 260px));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   justify-content: center;
   gap: 20px;
   max-width: var(--max);
@@ -397,7 +409,8 @@ section[id] {
 
 .cadens-screen-item img {
   width: 100%;
-  height: auto;
+  aspect-ratio: 9 / 19.5;
+  object-fit: cover;
   display: block;
   border-radius: 16px;
 }
