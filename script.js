@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Hero headline line-mask reveal
     const heroHeadline = document.querySelector(".hero h1");
     let headlineDuration = 0.9;
-    if (heroHeadline) {
+    if (false && heroHeadline) {
       const originalHTML = heroHeadline.innerHTML;
       const words = heroHeadline.innerText.trim().split(/\s+/);
       if (words.length > 0) {
