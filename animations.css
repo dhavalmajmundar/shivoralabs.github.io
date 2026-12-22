@@ -1,5 +1,7 @@
 /* Step 3: Premium Hero & Nav Polish */
-.hero {
+.hero,
+.hero-content,
+.hero-line-mask {
   position: relative;
   overflow: visible !important;
 }
