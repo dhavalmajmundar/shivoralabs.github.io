@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coupon Clipper Privacy Policy | Shivora Labs</title>
+  <meta name="description" content="Privacy Policy for Coupon Clipper, operated by Shivora Labs LLC. No data collected, no internet access." />
+  <link rel="icon" href="../../Icons/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --panel: rgba(255, 255, 255, 0.035);
+      --panel-2: rgba(255, 255, 255, 0.055);
+      --line: rgba(245, 245, 240, 0.1);
+      --line-strong: rgba(245, 245, 240, 0.18);
+      --text: #f5f5f0;
+      --soft: #dedbd0;
+      --muted: #a1a1a1;
+      --gold: #c9a84c;
+      --gold-2: #f0d78c;
+      --teal: #7ed7c5;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.46);
+      --radius: 14px;
+      --max: 1140px;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Work Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(13, 13, 13, 0.78), #0d0d0d 36%),
+        radial-gradient(circle at 82% 8%, rgba(201, 168, 76, 0.13), transparent 26%),
+        radial-gradient(circle at 12% 18%, rgba(126, 215, 197, 0.1), transparent 28%),
+        #0d0d0d;
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 86px 86px;
+      mask-image: linear-gradient(to bottom, black, transparent 68%);
+      pointer-events: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .shell {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(13, 13, 13, 0.88);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+      filter: drop-shadow(0 0 12px rgba(201, 168, 76, 0.16));
+    }
+
+    .brand span {
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .brand strong {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+
+    .nav-links a,
+    .text-link {
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .text-link:hover {
+      color: var(--text);
+    }
+
+    .button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 0 18px;
+      color: var(--soft);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.9rem;
+      font-weight: 760;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(201, 168, 76, 0.48);
+    }
+
+    .legal-hero {
+      padding: 44px 0 24px;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 7px 12px;
+      border: 1px solid rgba(126, 215, 197, 0.28);
+      border-radius: 8px;
+      background: rgba(126, 215, 197, 0.07);
+      color: #c7fff6;
+      font-size: 0.75rem;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 18px rgba(126, 215, 197, 0.7);
+    }
+
+    h1,
+    h2 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.15;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+    }
+
+    .lede {
+      max-width: 760px;
+      margin-top: 14px;
+      color: var(--soft);
+      font-size: 1.05rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .cadens-card {
+      display: grid;
+      align-content: space-between;
+      min-height: 220px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 14%, rgba(126, 215, 197, 0.18), transparent 36%),
+        var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .cadens-card img {
+      width: min(100%, 280px);
+      border-radius: 8px;
+    }
+
+    .meta {
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .meta strong {
+      color: var(--text);
+    }
+
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 32px;
+      padding: 24px 0 60px;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 96px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(20, 20, 20, 0.88);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 58px rgba(0, 0, 0, 0.28);
+    }
+
+    .toc-title {
+      margin-bottom: 12px;
+      padding-left: 8px;
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 850;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .toc a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      margin-bottom: 3px;
+      cursor: pointer;
+    }
+
+    .toc a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .toc a.active {
+      color: #0d0d0d;
+      background: var(--gold);
+      font-weight: 800;
+    }
+
+    .policy-container {
+      min-height: 480px;
+    }
+
+    .policy-section {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(20, 20, 20, 0.86);
+      box-shadow: 0 18px 58px rgba(0, 0, 0, 0.28);
+      padding: clamp(24px, 3.5vw, 36px);
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    .policy-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .policy-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .policy-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .policy-nav-btn:hover {
+      border-color: var(--gold);
+      background: rgba(201, 168, 76, 0.12);
+      color: var(--gold);
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+
+    p,
+    li {
+      color: var(--soft);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    ul {
+      padding-left: 22px;
+      margin-top: 10px;
+    }
+
+    li {
+      margin: 8px 0;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    .text-link,
+    .policy-section a {
+      color: var(--soft);
+      font-weight: 720;
+      text-decoration: underline;
+      text-decoration-color: rgba(201, 168, 76, 0.34);
+      text-underline-offset: 4px;
+    }
+
+    .notice {
+      margin-top: 16px;
+      border: 1px solid rgba(201, 168, 76, 0.26);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: rgba(201, 168, 76, 0.07);
+      color: var(--soft);
+      font-size: 0.95rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 0;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      font-size: 0.84rem;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .footer-logo img {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius);
+      object-fit: cover;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links,
+      .toc {
+        display: none;
+      }
+
+      .hero-grid,
+      .legal-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .legal-hero {
+        padding-top: 36px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: min(var(--max), calc(100% - 28px));
+      }
+
+      .brand img {
+        width: 38px;
+        height: 38px;
+      }
+
+      .button {
+        display: none;
+      }
+
+      .cadens-card {
+        min-height: 220px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    /* Step 13: gold palette, blended logo, AA muted, no empty card */
+    :root { --muted: #c9cdd6; --teal: #e4c37f; }
+    .brand span { text-transform: none; letter-spacing: 0; }
+    .eyebrow { border-color: rgba(228,195,127,0.34); background: rgba(228,195,127,0.08); color: #f0d78c; }
+    .eyebrow::before { background: #e4c37f; box-shadow: 0 0 18px rgba(228,195,127,0.7); }
+    .hero-grid { align-items: start; }
+    .cadens-card { min-height: 0; align-content: start; gap: 14px;
+      background: radial-gradient(circle at 20% 14%, rgba(228,195,127,0.14), transparent 36%), var(--panel); }
+    .cadens-card img { mix-blend-mode: screen; }
+  </style>
+
+</head>
+<body>
+  <main>
+    <section class="shell legal-hero">
+      <div class="eyebrow">Coupon Clipper Legal</div>
+      <h1>Coupon Clipper Privacy Policy</h1>
+      <p class="lede">Coupon Clipper collects no data. It has no internet access, no accounts, no analytics, and no advertising.</p>
+      <div class="meta">
+        <p><strong>Effective date:</strong> December 22, 2026</p>
+        <p><strong>Developer:</strong> Shivora Labs LLC</p>
+        <p><strong>Contact:</strong> <a class="text-link" href="mailto:shivoralabs@gmail.com">shivoralabs@gmail.com</a></p>
+      </div>
+    </section>
+    <div class="shell">
+      <section class="policy-section active">
+        <h2>What Coupon Clipper does</h2>
+        <p>Coupon Clipper helps you tap through coupon and offer buttons ("Clip", "Add offer", "Activate", and Spanish equivalents such as "Recortar" and "Agregar oferta") in one grocery, pharmacy, or retail app — or coupon web page — that you choose.</p>
+        <h2>Data we collect</h2>
+        <p>None. Nothing the app reads or does is transmitted off your device.</p>
+        <h2>Accessibility access</h2>
+        <p>Coupon Clipper uses Android's AccessibilityService API for one narrow purpose: reading the on-screen text of buttons and labels in the single app or page you choose as your target, only while that app is on screen, to decide which coupon button to tap. The app:</p>
+        <ul>
+          <li>never reads or stores text from fields marked as password fields;</li>
+          <li>never interacts with login, payment, or CAPTCHA screens — it stops and hands control back to you if it detects one;</li>
+          <li>does not support banking or credit-card apps as targets;</li>
+          <li>never taps buy, pay, checkout, subscribe, or add-to-cart controls;</li>
+          <li>if a store uses unfamiliar button wording, asks you once for that store before tapping buttons that look like coupon clips — nothing is tapped on a guess, and any pattern you approve can be reset in Settings;</li>
+          <li>processes everything on your device and discards screen content after each decision.</li>
+        </ul>
+        <p>You can turn this access off at any time in Android Settings &gt; Accessibility &gt; Coupon Clipper.</p>
+        <h2>Data stored on your device</h2>
+        <p>The app stores only: your chosen target app, your settings (tap delay, floating control preference, consent), any button pattern you approved for a store (the button's label pattern or shape fingerprint — no coupon text or account content), and a local activity log (timestamps, clip/skip/error counts, stop reasons, and short coupon button labels). This data stays in the app's private storage, is never uploaded, and is deleted when you uninstall the app or use Settings &gt; Reset all settings. If you choose to export diagnostics, the file is shared only where you send it.</p>
+        <h2>Permissions</h2>
+        <ul>
+          <li>Accessibility access: described above; required for the core feature.</li>
+          <li>Draw over other apps (optional): floating Pause/Stop control and confirmation prompts.</li>
+          <li>Notifications (optional): the floating control's status notification.</li>
+        </ul>
+        <h2>Children</h2>
+        <p>Coupon Clipper is not directed at children.</p>
+        <h2>Changes</h2>
+        <p>If this policy changes, the updated version will be posted at this address with a new effective date.</p>
+        <h2>Contact</h2>
+        <p>Shivora Labs LLC — <a class="text-link" href="mailto:shivoralabs@gmail.com">shivoralabs@gmail.com</a></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
