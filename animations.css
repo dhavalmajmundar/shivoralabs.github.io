@@ -50,8 +50,8 @@
 h1,
 h2 {
   line-height: 1.12;
-  padding-left: 0.25em;
-  margin-left: 0;
+  padding-left: 0.12em;
+  margin-left: -0.08em;
   overflow: visible !important;
 }
 
