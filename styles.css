@@ -1970,6 +1970,9 @@ h2 {
   font-style: italic;
   font-weight: 400;
   letter-spacing: 0;
+  padding-left: 0.14em;
+  margin-left: -0.14em;
+  overflow: visible;
 }
 
 h1 {
