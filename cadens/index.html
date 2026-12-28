@@ -442,7 +442,14 @@
     .reward-note { margin-bottom: 0 !important; }
     footer { border-top: none !important; margin-top: 0 !important; padding-top: 24px !important; }
   </style>
-</head>
+<style>
+.nav-dropdown{position:relative;display:inline-block}
+.nav-dropdown>button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.nav-dropdown-menu{position:absolute;top:100%;left:0;min-width:190px;background:#141414;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px;display:none;flex-direction:column;gap:2px;z-index:60;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:flex}
+.nav-dropdown-menu a{padding:8px 10px;border-radius:8px;white-space:nowrap}
+.nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus{background:rgba(255,255,255,.08)}
+</style></head>
 <body>
 
 <!-- NAV -->
@@ -454,6 +461,7 @@
     </a>
     <div class="nav-links">
       <a href="../">Shivora Labs</a>
+      <span class="nav-dropdown"><button type="button" aria-haspopup="true">Apps ▾</button><span class="nav-dropdown-menu"><a href="../cadens/">Cadens</a><a href="../whatsdue/">What's Due</a><a href="../coupon-clipper/">Coupon Clipper</a><a href="../#pipeline">All apps</a></span></span>
       <a href="#features">Features</a>
       <a href="#screenshots">Screenshots</a>
       <a href="#beta">Get the app</a>
