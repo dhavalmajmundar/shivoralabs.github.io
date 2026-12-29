@@ -1793,8 +1793,20 @@ body::before,
 
 .nav {
   min-height: 76px;
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 22px;
+}
+
+.nav-links {
+  margin-left: auto;
+}
+
+@media (max-width: 900px) {
+  .nav .hamburger {
+    margin-left: auto;
+  }
 }
 
 .nav .brand {
