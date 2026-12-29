@@ -159,7 +159,7 @@ h2 {
 /* Step 5: Spacing, Hierarchy & Contrast Polish */
 :root {
   --max: 1320px;
-  --header-h: 77px;
+  --header-h: 65px;
   --anchor-gap: 24px;
 }
 
@@ -554,7 +554,7 @@ section[id] {
    Loaded last on homepage and /cadens/, so these win.
    ============================================================ */
 :root {
-  --header-h: 77px;          /* .nav min-height 76px + 1px border */
+  --header-h: 65px;          /* .nav min-height 76px + 1px border */
   --anchor-gap: 24px;
   --muted: #b8becd;          /* AA small text on near-black */
 }
@@ -824,7 +824,7 @@ main > section[id], section[id] {
 }
 
 /* App pages: one shared structure (Cadens/WhatsDue/Coupon) */
-.app-page .nav-inner{height:56px}
+.app-page .nav-inner{height:64px}
 .app-page .hero{padding:56px 24px 48px;gap:60px;align-items:start}
 .app-page .hero-badge{margin-bottom:20px}
 .app-page .hero h1{min-height:2.1em;margin-bottom:20px}
@@ -841,7 +841,7 @@ main > section[id], section[id] {
 
 /* Unified header (all pages): container 1140, height 64, gap 22 */
 .site-header,body>nav,.topbar{position:sticky;top:0;z-index:100;background:rgba(13,13,13,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(245,245,240,.1);padding:0}
-.site-header .nav,.topbar .nav,body>nav .nav-inner{width:min(1140px,calc(100% - 48px));max-width:1140px;margin:0 auto;height:64px;min-height:64px;display:flex;align-items:center;gap:22px;padding:0;box-sizing:border-box}
+.site-header .nav,.topbar .nav,body>nav .nav-inner{width:min(1140px,calc(100% - 48px));max-width:1140px;margin:0 auto;height:64px!important;min-height:64px!important;max-height:64px!important;display:flex;align-items:center;gap:22px;padding:0;box-sizing:border-box}
 .brand,.nav-logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1rem;color:#f5f5f0;text-decoration:none;white-space:nowrap}
 .brand img,.nav-logo img{width:32px;height:32px;border-radius:8px;object-fit:cover}
 .brand span{font-size:1rem;letter-spacing:0;text-transform:none}
