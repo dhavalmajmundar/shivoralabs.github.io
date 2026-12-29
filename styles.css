@@ -192,7 +192,8 @@ section,
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 24px;
+  margin-left: auto;
   color: var(--muted);
   font-size: 0.88rem;
   font-weight: 500;
@@ -1826,7 +1827,7 @@ body::before,
 }
 
 .nav-links {
-  gap: 26px;
+  gap: 22px;
   font-size: 0.86rem;
   font-weight: 600;
 }
@@ -2506,4 +2507,11 @@ h3,
   .phone-mockup {
     max-width: 100%;
   }
+}
+
+/* Nav uniformity: direct app links, right-aligned on every page */
+@media (max-width: 1180px) {
+  .nav { gap: 16px; }
+  .nav-links { gap: 16px; font-size: 0.82rem; }
+  .nav .button { padding: 0 14px; }
 }
