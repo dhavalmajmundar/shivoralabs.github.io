@@ -821,3 +821,19 @@ main > section[id], section[id] {
 @media (prefers-reduced-motion: reduce) {
   .cadens-phone-frame .cadens-phone-screen-weekly { opacity: 0 !important; }
 }
+
+/* App pages: one shared structure (Cadens/WhatsDue/Coupon) */
+.app-page .nav-inner{height:56px}
+.app-page .hero{padding:56px 24px 48px;gap:60px;align-items:start}
+.app-page .hero-badge{margin-bottom:20px}
+.app-page .hero h1{min-height:2.1em;margin-bottom:20px}
+.app-page .hero-sub{min-height:110px;margin-bottom:20px}
+.app-page .hero-tagline{margin:0 0 16px;font-size:1rem}
+.app-page .hero-actions{min-height:48px}
+.app-page .product-meta-links{margin-top:16px;display:flex;gap:16px;flex-wrap:wrap}
+.app-page .hero-note{margin-top:14px}
+.app-page .hero-visual{align-items:flex-start}
+.app-page .cadens-phone-frame,.app-page .hero-phone{width:260px;aspect-ratio:480/982;border-radius:30px;padding:8px}
+.app-page .cadens-screens-row{padding:24px 0 48px}
+.app-page .section{padding:0 24px 64px}
+@media(max-width:800px){.app-page .hero{padding:40px 20px 40px;gap:40px}.app-page .hero h1{min-height:0}.app-page .hero-sub{min-height:0}.app-page .cadens-phone-frame,.app-page .hero-phone{width:min(260px,72vw)}}
