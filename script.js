@@ -243,13 +243,23 @@ document.addEventListener("DOMContentLoaded", () => {
     // top padding differs per section (Services eyebrow landed
     // y88 vs About y121 when targeting the section top), so
     // target the kicker element directly, eyebrow-first.
-    const visibleTarget = target.querySelector(".section-kicker") || target;
+    // About eyebrow: .about-panel > .section-kicker; Services:
+    // .section-head > .section-kicker. Match both explicitly.
+    const visibleTarget = target.querySelector(
+      ".about-panel .section-kicker, .section-head .section-kicker, .section-kicker, .eyebrow, .kicker"
+    ) || target;
+    const headerHeight = header ? header.getBoundingClientRect().height : 65;
     const landingTop = () => {
-      const headerHeight = header ? header.getBoundingClientRect().height : 65;
       return visibleTarget.getBoundingClientRect().top + window.scrollY - (headerHeight + 56);
     };
     if (lenis) {
-      lenis.scrollTo(Math.max(0, landingTop()), { immediate: behavior === "auto", duration: 1.2 });
+      // Target the eyebrow element itself with exact offset so
+      // Lenis lands it at header+56 (y121) with no correction snap.
+      lenis.scrollTo(visibleTarget, {
+        offset: -(headerHeight + 56),
+        immediate: behavior === "auto",
+        duration: 1.2
+      });
     } else {
       window.scrollTo({ top: Math.max(0, landingTop()), behavior });
     }
@@ -265,7 +275,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const delta = visibleTarget.getBoundingClientRect().top - (headerHeight + 56);
       if (Math.abs(delta) > 1 && Math.abs(delta) < 160) {
         const corrected = Math.max(0, window.scrollY + delta);
-        if (lenis) lenis.scrollTo(corrected, { immediate: true });
+        if (lenis) lenis.scrollTo(corrected, { duration: 0.3 });
         else window.scrollTo({ top: corrected, behavior: "auto" });
       }
     }, behavior === "auto" ? 60 : 1400);
