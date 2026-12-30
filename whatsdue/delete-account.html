@@ -23,7 +23,20 @@
 .site-header .button,.topbar .button,.nav-cta{min-height:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:8px;font-size:.86rem;font-weight:700;white-space:nowrap;text-decoration:none;box-sizing:border-box}
 @media(max-width:900px){.nav-links a:not(.nav-cta),.navlinks a{display:none}.site-header .button,.topbar .button{display:none}}
 </style></head>
-<body><header class="site-header"><div class="shell nav"><a class="brand" href="../"><span>Shivora <strong>Labs</strong></span></a><nav class="nav-links"><a href="../cadens/">Cadens</a><a href="../whatsdue/">What's Due</a><a href="../coupon-clipper/">Coupon Clipper</a><a href="../contact/">Contact</a></nav></div></header>
+<body><style id="uni-header-css">
+.uni-header{position:sticky;top:0;z-index:100;background:rgba(8,9,11,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);font-family:'Work Sans',system-ui,sans-serif}
+.uni-header .uni-inner{width:min(1140px,100% - 48px);margin:0 auto;height:64px;display:flex;align-items:center;gap:22px}
+.uni-header .uni-brand{display:flex;align-items:center;gap:10px;color:#f5f1e8;text-decoration:none;font-size:1rem;font-weight:700;white-space:nowrap}
+.uni-header .uni-brand img{width:32px;height:32px;border-radius:8px;display:block}
+.uni-header .uni-brand strong{color:#e4c37f;font-weight:700}
+.uni-header .uni-links{margin-left:auto;display:flex;align-items:center;gap:22px}
+.uni-header .uni-links a{color:#b8bcc4;text-decoration:none;font-size:.86rem;font-weight:600;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
+.uni-header .uni-links a:hover{color:#fff}
+.uni-header .uni-links a.active{color:#fff;border-bottom-color:#e4c37f}
+.uni-header .uni-cta{color:#f5f1e8;text-decoration:none;font-size:.86rem;font-weight:600;white-space:nowrap;height:40px;padding:0 18px;display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.22);border-radius:8px}
+.uni-header .uni-cta:hover{border-color:#e4c37f}
+@media(max-width:980px){.uni-header .uni-links{display:none}.uni-header .uni-cta{margin-left:auto}}
+</style><header class="uni-header"><div class="uni-inner"><a class="uni-brand" href="/" aria-label="Shivora Labs home"><img src="/Icons/favicon-120.png" alt="Shivora Labs logo mark"/><span>Shivora <strong>Labs</strong></span></a><nav class="uni-links" aria-label="Site links"><a href="/">Home</a><a href="/#studio">Services</a><a href="/cadens/">Cadens</a><a href="/whatsdue/" class="active">What's Due</a><a href="/coupon-clipper/">Coupon Clipper</a><a href="/#about">About</a><a href="/contact/">Contact</a></nav><a class="uni-cta" href="/contact/">Free audit</a></div></header>
   <h1>Delete Your What's Due Account</h1>
   <p>What's Due is developed by Shivora Labs LLC. You can permanently delete your What's Due account directly inside the app:</p>
   <ol>
