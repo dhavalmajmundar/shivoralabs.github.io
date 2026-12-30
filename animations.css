@@ -852,3 +852,12 @@ main > section[id], section[id] {
 .nav-links a.active::after,.navlinks a.active::after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:2px;background:#c9a84c}
 .site-header .button,.topbar .button,.nav-cta{min-height:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:8px;font-size:.86rem;font-weight:700;white-space:nowrap;text-decoration:none;box-sizing:border-box}
 @media(max-width:900px){.nav-links a:not(.nav-cta),.navlinks a{display:none}.site-header .button,.topbar .button{display:none}}
+
+/* Anchor landing + Lenis (Dec 30): 65px header + 24px gap = 89px
+   on every section, every page loading this sheet. */
+html{scroll-padding-top:0}
+section[id],main>section[id]{scroll-margin-top:89px}
+html.lenis-active,html.lenis-active body{scroll-behavior:auto!important}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}

@@ -241,7 +241,7 @@
       margin: 0 auto;
       padding: 0 24px 64px;
     }
-    section[id] { scroll-margin-top: 81px; }
+    section[id] { scroll-margin-top: 89px; }
     .section-label {
       font-size: 0.78rem;
       font-weight: 700;
@@ -427,7 +427,7 @@
       .invite-section { padding: 0 20px 56px; }
     }
   </style>
-  <link rel="stylesheet" href="../animations.css?v=20261229-header2" />
+  <link rel="stylesheet" href="../animations.css?v=20261230-anchor" />
   <style>
     .hero-actions, .cta-actions, .download-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     .hero-actions a[href*="apps.apple"], .hero-actions a[href*="play.google"],
@@ -478,6 +478,7 @@ main.shell{padding-top:0!important}
 main.shell>.hero{padding:56px 0 32px!important;border:0!important;background:transparent!important;box-shadow:none!important}
 .uni-header{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 
+section[id]{scroll-margin-top:89px!important}html{scroll-padding-top:0}
 </style>
 
 <!-- HERO -->
@@ -689,16 +690,16 @@ main.shell>.hero{padding:56px 0 32px!important;border:0!important;background:tra
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const isTouchDevice = window.matchMedia("(pointer: coarse)").matches || ("ontouchstart" in window && navigator.maxTouchPoints > 0);
+      const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
       let lenis = null;
       if (!prefersReducedMotion && !isTouchDevice && typeof Lenis !== "undefined") {
-        lenis = new Lenis({ smoothWheel: true, syncTouch: false });
+        lenis = new Lenis({ smoothWheel: true, syncTouch: false, lerp: 0.1 }); document.documentElement.classList.add("lenis-active");
         const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
         requestAnimationFrame(raf);
       }
       // One anchor system: land the section label 24px below the nav,
       // identical for click, direct hash, and refresh.
-      const nav = document.querySelector("nav");
+      const nav = document.querySelector(".uni-header, nav");
       function scrollToAnchor(id, behavior) {
         const target = document.querySelector(id);
         if (!target) return;
