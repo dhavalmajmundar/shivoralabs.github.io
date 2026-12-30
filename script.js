@@ -238,12 +238,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     target.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
     if (target.classList.contains("reveal")) target.classList.add("is-visible");
-    // Land the section's own top edge 56px below the 65px header
-    // (121px from viewport top, matching scroll-margin-top:121px).
-    // Targeting the eyebrow instead hid the About/Contact panel
-    // top (and its eyebrow) under the header, since those
-    // eyebrows sit inside padded panels.
-    const visibleTarget = target;
+    // Land the eyebrow itself 56px below the 65px header
+    // (121px from viewport top) on every anchor. Section/panel
+    // top padding differs per section (Services eyebrow landed
+    // y88 vs About y121 when targeting the section top), so
+    // target the kicker element directly, eyebrow-first.
+    const visibleTarget = target.querySelector(".section-kicker") || target;
     const landingTop = () => {
       const headerHeight = header ? header.getBoundingClientRect().height : 65;
       return visibleTarget.getBoundingClientRect().top + window.scrollY - (headerHeight + 56);
