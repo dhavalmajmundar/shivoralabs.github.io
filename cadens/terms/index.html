@@ -31,7 +31,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 100px;
+      scroll-padding-top: 0;
     }
 
     body {
@@ -300,7 +300,7 @@ main.shell{padding-top:0!important}
 main.shell>.hero{padding:56px 0 32px!important;border:0!important;background:transparent!important;box-shadow:none!important}
 .uni-header{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 
-section[id]{scroll-margin-top:89px!important}html{scroll-padding-top:0}
+section[id]{scroll-margin-top:121px!important}html{scroll-padding-top:0}
 </style>
 
   <main class="shell">
@@ -372,5 +372,37 @@ section[id]{scroll-margin-top:89px!important}html{scroll-padding-top:0}
     </footer>
   </main>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+/* Smooth scroll + uniform anchor landing: first content 56px below 65px header (121px top), same as hero badge. */
+document.addEventListener("DOMContentLoaded",()=>{
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let lenis=null;
+  if(!reduced&&typeof Lenis!=="undefined"){
+    lenis=new Lenis({smoothWheel:true,syncTouch:false,duration:1.2,easing:(t)=>Math.min(1,1.001-Math.pow(2,-10*t))});
+    document.documentElement.classList.add("lenis-active");
+    const raf=(t)=>{lenis.raf(t);requestAnimationFrame(raf);};
+    requestAnimationFrame(raf);
+  }
+  const header=document.querySelector(".uni-header,nav,header");
+  const go=(id,behavior)=>{
+    const target=document.querySelector(id); if(!target)return;
+    const label=target.querySelector(".section-label,.section-kicker")||target;
+    const offset=(header?header.getBoundingClientRect().height:65)+56;
+    const top=Math.max(0,label.getBoundingClientRect().top+window.scrollY-offset);
+    if(lenis)lenis.scrollTo(top,{immediate:behavior==="auto",duration:1.2});
+    else window.scrollTo({top,behavior:behavior||"smooth"});
+  };
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener("click",e=>{
+      const id=a.getAttribute("href");
+      if(id.length>1&&document.querySelector(id)){e.preventDefault();history.pushState(null,"",id);go(id);}
+    });
+  });
+  if(window.location.hash&&document.querySelector(window.location.hash)){
+    [80,300,800].forEach(ms=>setTimeout(()=>go(window.location.hash,"auto"),ms));
+  }
+});
+</script>
 </body>
 </html>

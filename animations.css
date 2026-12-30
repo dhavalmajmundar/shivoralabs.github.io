@@ -160,7 +160,7 @@ h2 {
 :root {
   --max: 1320px;
   --header-h: 65px;
-  --anchor-gap: 24px;
+  --anchor-gap: 56px;
 }
 
 .hero {
@@ -555,10 +555,10 @@ section[id] {
    ============================================================ */
 :root {
   --header-h: 65px;          /* .nav min-height 76px + 1px border */
-  --anchor-gap: 24px;
+  --anchor-gap: 56px;
   --muted: #b8becd;          /* AA small text on near-black */
 }
-html { scroll-padding-top: calc(var(--header-h) + var(--anchor-gap)); }
+html { scroll-padding-top: 0; } /* scroll-margin-top:121px handles landing; padding would double it */
 
 /* Header height must not change when .scrolled (was +20px padding,
    which shifted every landing depending on scroll state). */
@@ -693,7 +693,7 @@ main > section[id], section[id] {
    cases (#contact header-9, #about header-21, generic
    header+9) made native/hash landings section-dependent.
    Now: ONE formula everywhere — eyebrow lands at
-   header-height + 24px (JS targets the kicker element itself
+   header-height + 56px (JS targets the kicker element itself
    and runs a settle-correction pass; scroll-margin above is
    the uniform native fallback). No per-section offsets.
    ============================================================ */
@@ -756,7 +756,7 @@ main > section[id], section[id] {
 }
 
 /* ============================================================
-   Step 17: Contact card top edge lands at header + 24px.
+   Step 17: Contact card top edge lands at header + 56px.
    #contact section has padding-top:0 and .contact-wrap is
    its first child, so section top == card top; native/hash
    fallback scroll-margin header+24 therefore lands the card
@@ -853,10 +853,10 @@ main > section[id], section[id] {
 .site-header .button,.topbar .button,.nav-cta{min-height:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:8px;font-size:.86rem;font-weight:700;white-space:nowrap;text-decoration:none;box-sizing:border-box}
 @media(max-width:900px){.nav-links a:not(.nav-cta),.navlinks a{display:none}.site-header .button,.topbar .button{display:none}}
 
-/* Anchor landing + Lenis (Dec 30): 65px header + 24px gap = 89px
+/* Anchor landing + Lenis (Dec 30): 65px header + 56px gap = 121px
    on every section, every page loading this sheet. */
 html{scroll-padding-top:0}
-section[id],main>section[id]{scroll-margin-top:89px}
+section[id],main>section[id]{scroll-margin-top:121px}
 html.lenis-active,html.lenis-active body{scroll-behavior:auto!important}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}

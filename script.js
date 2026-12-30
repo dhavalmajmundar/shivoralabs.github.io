@@ -25,11 +25,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
   let lenis = null;
 
-  if (!prefersReducedMotion && !isTouchDevice && typeof Lenis !== "undefined") {
+  if (!prefersReducedMotion && typeof Lenis !== "undefined") { // force on desktop incl. touchscreen laptops; only reduced-motion skips
     lenis = new Lenis({
       smoothWheel: true,
       syncTouch: false,
-      lerp: 0.1
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
     });
     // Native CSS smooth scrolling fights Lenis (double easing /
     // anchor jumps); Lenis owns scrolling while it is active.
@@ -237,18 +238,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     target.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
     if (target.classList.contains("reveal")) target.classList.add("is-visible");
-    // Land the section's own top edge 24px below the 65px header
-    // (89px from viewport top, matching scroll-margin-top:89px).
+    // Land the section's own top edge 56px below the 65px header
+    // (121px from viewport top, matching scroll-margin-top:121px).
     // Targeting the eyebrow instead hid the About/Contact panel
     // top (and its eyebrow) under the header, since those
     // eyebrows sit inside padded panels.
     const visibleTarget = target;
     const landingTop = () => {
       const headerHeight = header ? header.getBoundingClientRect().height : 65;
-      return visibleTarget.getBoundingClientRect().top + window.scrollY - (headerHeight + 24);
+      return visibleTarget.getBoundingClientRect().top + window.scrollY - (headerHeight + 56);
     };
     if (lenis) {
-      lenis.scrollTo(Math.max(0, landingTop()), { immediate: behavior === "auto" });
+      lenis.scrollTo(Math.max(0, landingTop()), { immediate: behavior === "auto", duration: 1.2 });
     } else {
       window.scrollTo({ top: Math.max(0, landingTop()), behavior });
     }
@@ -261,13 +262,13 @@ document.addEventListener("DOMContentLoaded", () => {
     window.setTimeout(() => {
       if (token !== scrollToAnchor.token) return;
       const headerHeight = header ? header.getBoundingClientRect().height : 0;
-      const delta = visibleTarget.getBoundingClientRect().top - (headerHeight + 24);
+      const delta = visibleTarget.getBoundingClientRect().top - (headerHeight + 56);
       if (Math.abs(delta) > 1 && Math.abs(delta) < 160) {
         const corrected = Math.max(0, window.scrollY + delta);
         if (lenis) lenis.scrollTo(corrected, { immediate: true });
         else window.scrollTo({ top: corrected, behavior: "auto" });
       }
-    }, behavior === "auto" ? 60 : 780);
+    }, behavior === "auto" ? 60 : 1400);
     if (updateHash) {
       history.pushState(null, "", targetId);
     }
@@ -323,7 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!url.hash) {
         // Home link while already home: smooth-scroll to top.
         event.preventDefault();
-        spyLockUntil = Date.now() + 900;
+        spyLockUntil = Date.now() + 1400;
         setActiveNav("#home");
         if (lenis) lenis.scrollTo(0);
         else window.scrollTo({ top: 0, behavior: "smooth" });
@@ -333,7 +334,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const targetId = legacyHashMap[url.hash] || url.hash;
       if (!document.querySelector(targetId)) return;
       event.preventDefault();
-      spyLockUntil = Date.now() + 1000;
+      spyLockUntil = Date.now() + 1400;
       setActiveNav(targetId);
       scrollToAnchor(targetId);
     });

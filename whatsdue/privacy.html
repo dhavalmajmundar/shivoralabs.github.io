@@ -51,7 +51,7 @@ main.shell{padding-top:0!important}
 main.shell>.hero{padding:56px 0 32px!important;border:0!important;background:transparent!important;box-shadow:none!important}
 .uni-header{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 body>*:not(.uni-header):not(footer):not(style){width:min(1140px,calc(100% - 48px))!important;max-width:1140px!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important}body>h1:first-of-type{margin-top:56px!important}
-section[id]{scroll-margin-top:89px!important}html{scroll-padding-top:0}
+section[id]{scroll-margin-top:121px!important}html{scroll-padding-top:0}
 </style>
   <h1>What's Due — Privacy Policy</h1>
   <p><strong>Effective Date:</strong> December 18, 2026<br>
@@ -88,5 +88,37 @@ section[id]{scroll-margin-top:89px!important}html{scroll-padding-top:0}
 
   <h2>6. Policy Changes</h2>
   <p>Updates to this policy will be posted on this page with an updated effective date.</p>
-<footer style="background:#0d0d0d;color:#b8becd;padding:28px 24px;text-align:center;font-family:system-ui;border-top:1px solid rgba(255,255,255,.12)"><div><a href="../cadens/" style="color:#e4c37f;margin:0 10px">Cadens</a><a href="../whatsdue/" style="color:#e4c37f;margin:0 10px">What's Due</a><a href="../coupon-clipper/" style="color:#e4c37f;margin:0 10px">Coupon Clipper</a></div><div style="margin:10px 0"><a href="../cadens/privacy/" style="color:#b8becd;margin:0 10px">Cadens Privacy</a><a href="../whatsdue/privacy.html" style="color:#b8becd;margin:0 10px">What's Due Privacy</a><a href="../coupon-clipper/privacy/" style="color:#b8becd;margin:0 10px">Coupon Clipper Privacy</a><a href="mailto:support@shivoralabs.com" style="color:#b8becd;margin:0 10px">Support</a></div>© 2026 Shivora Labs LLC.</footer></body>
+<footer style="background:#0d0d0d;color:#b8becd;padding:28px 24px;text-align:center;font-family:system-ui;border-top:1px solid rgba(255,255,255,.12)"><div><a href="../cadens/" style="color:#e4c37f;margin:0 10px">Cadens</a><a href="../whatsdue/" style="color:#e4c37f;margin:0 10px">What's Due</a><a href="../coupon-clipper/" style="color:#e4c37f;margin:0 10px">Coupon Clipper</a></div><div style="margin:10px 0"><a href="../cadens/privacy/" style="color:#b8becd;margin:0 10px">Cadens Privacy</a><a href="../whatsdue/privacy.html" style="color:#b8becd;margin:0 10px">What's Due Privacy</a><a href="../coupon-clipper/privacy/" style="color:#b8becd;margin:0 10px">Coupon Clipper Privacy</a><a href="mailto:support@shivoralabs.com" style="color:#b8becd;margin:0 10px">Support</a></div>© 2026 Shivora Labs LLC.</footer><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+/* Smooth scroll + uniform anchor landing: first content 56px below 65px header (121px top), same as hero badge. */
+document.addEventListener("DOMContentLoaded",()=>{
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let lenis=null;
+  if(!reduced&&typeof Lenis!=="undefined"){
+    lenis=new Lenis({smoothWheel:true,syncTouch:false,duration:1.2,easing:(t)=>Math.min(1,1.001-Math.pow(2,-10*t))});
+    document.documentElement.classList.add("lenis-active");
+    const raf=(t)=>{lenis.raf(t);requestAnimationFrame(raf);};
+    requestAnimationFrame(raf);
+  }
+  const header=document.querySelector(".uni-header,nav,header");
+  const go=(id,behavior)=>{
+    const target=document.querySelector(id); if(!target)return;
+    const label=target.querySelector(".section-label,.section-kicker")||target;
+    const offset=(header?header.getBoundingClientRect().height:65)+56;
+    const top=Math.max(0,label.getBoundingClientRect().top+window.scrollY-offset);
+    if(lenis)lenis.scrollTo(top,{immediate:behavior==="auto",duration:1.2});
+    else window.scrollTo({top,behavior:behavior||"smooth"});
+  };
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener("click",e=>{
+      const id=a.getAttribute("href");
+      if(id.length>1&&document.querySelector(id)){e.preventDefault();history.pushState(null,"",id);go(id);}
+    });
+  });
+  if(window.location.hash&&document.querySelector(window.location.hash)){
+    [80,300,800].forEach(ms=>setTimeout(()=>go(window.location.hash,"auto"),ms));
+  }
+});
+</script>
+</body>
 </html>
