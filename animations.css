@@ -124,7 +124,8 @@ h2 {
 .site-header .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px !important;
+  font-family: "Work Sans", sans-serif !important;
 }
 
 .site-header .nav-links a {
@@ -289,6 +290,7 @@ html,
 body {
   overflow-x: clip;
   max-width: 100%;
+  scrollbar-gutter: stable;
 }
 
 html {
@@ -304,9 +306,13 @@ html {
 
 .shell,
 .hero,
+.features-section,
+.screenshots-section,
+.invite-section,
 .contact-hero,
 .doc-shell {
   width: min(1140px, calc(100% - 48px)) !important;
+  max-width: none !important;
   margin-left: auto !important;
   margin-right: auto !important;
 }
