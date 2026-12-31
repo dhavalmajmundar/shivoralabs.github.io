@@ -90,7 +90,7 @@
     }
 
     .nav {
-      min-height: 76px;
+      min-height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -107,8 +107,8 @@
     }
 
     .brand img {
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       object-fit: cover;
       filter: drop-shadow(0 0 12px rgba(201, 168, 76, 0.16));
@@ -212,7 +212,7 @@
       max-width: 760px;
       margin-top: 14px;
       color: var(--soft);
-      font-size: 1.05rem;
+      font-size: 1.1rem;
     }
 
     .hero-grid {
@@ -488,9 +488,30 @@
     .cadens-card img { mix-blend-mode: screen; }
   </style>
 
-    <link rel="stylesheet" href="../../animations.css?v=20261231-uni1" />
+    <link rel="stylesheet" href="../../animations.css?v=20261231-uni2" />
 </head>
-<body><div style="background:#0d0d0d;border-bottom:1px solid rgba(255,255,255,.12);padding:14px 24px;display:flex;gap:22px;flex-wrap:wrap;font-family:system-ui"><a href="../../" style="color:#f5f5f0;font-weight:700;text-decoration:none">← Shivora Labs</a><a href="../../cadens/" style="color:#e4c37f;text-decoration:none">Cadens</a><a href="../../whatsdue/" style="color:#e4c37f;text-decoration:none">What's Due</a><a href="../../coupon-clipper/" style="color:#e4c37f;text-decoration:none">Coupon Clipper</a><a href="../../contact/" style="color:#e4c37f;text-decoration:none">Contact</a></div>
+<body>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="/" aria-label="Shivora Labs home">
+        <img src="/Icons/favicon-120.png" alt="Shivora Labs" />
+        <span>Shivora Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Site links">
+        <a href="/">Home</a>
+        <a href="/#studio">Services</a>
+        <a href="/cadens/">Cadens</a>
+        <a href="/whatsdue/">What's Due</a>
+        <a href="/coupon-clipper/" class="active">Coupon Clipper</a>
+        <a href="/#about">About</a>
+        <a href="/contact/">Contact</a>
+        <a class="button primary nav-cta" href="/contact/">Free audit</a>
+      </nav>
+      <button class="hamburger" type="button" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+    </div>
+  </header>
   <main>
     <section class="shell legal-hero">
       <div class="eyebrow">Coupon Clipper Legal</div>
@@ -536,5 +557,5 @@
       </section>
     </div>
   </main>
-<footer style="background:#0d0d0d;color:#b8becd;padding:28px 24px;text-align:center;font-family:system-ui;border-top:1px solid rgba(255,255,255,.12)"><div><a href="../../cadens/" style="color:#e4c37f;margin:0 10px">Cadens</a><a href="../../whatsdue/" style="color:#e4c37f;margin:0 10px">What's Due</a><a href="../../coupon-clipper/" style="color:#e4c37f;margin:0 10px">Coupon Clipper</a></div><div style="margin:10px 0"><a href="../../cadens/privacy/" style="color:#b8becd;margin:0 10px">Cadens Privacy</a><a href="../../whatsdue/privacy.html" style="color:#b8becd;margin:0 10px">What's Due Privacy</a><a href="../../coupon-clipper/privacy/" style="color:#b8becd;margin:0 10px">Coupon Clipper Privacy</a><a href="mailto:support@shivoralabs.com" style="color:#b8becd;margin:0 10px">Support</a></div>© 2026 Shivora Labs LLC.</footer><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script><script src="../../script.js?v=20261231-uni1"></script></body>
+<footer style="background:#0d0d0d;color:#b8becd;padding:28px 24px;text-align:center;font-family:system-ui;border-top:1px solid rgba(255,255,255,.12)"><div><a href="../../cadens/" style="color:#e4c37f;margin:0 10px">Cadens</a><a href="../../whatsdue/" style="color:#e4c37f;margin:0 10px">What's Due</a><a href="../../coupon-clipper/" style="color:#e4c37f;margin:0 10px">Coupon Clipper</a></div><div style="margin:10px 0"><a href="../../cadens/privacy/" style="color:#b8becd;margin:0 10px">Cadens Privacy</a><a href="../../whatsdue/privacy.html" style="color:#b8becd;margin:0 10px">What's Due Privacy</a><a href="../../coupon-clipper/privacy/" style="color:#b8becd;margin:0 10px">Coupon Clipper Privacy</a><a href="mailto:support@shivoralabs.com" style="color:#b8becd;margin:0 10px">Support</a></div>© 2026 Shivora Labs LLC.</footer><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script><script src="../../script.js?v=20261231-uni2"></script></body>
 </html>

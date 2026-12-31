@@ -322,7 +322,7 @@ html {
 }
 
 .shell,
-.hero,
+section > .hero,
 .features-section,
 .screenshots-section,
 .invite-section,
@@ -335,7 +335,7 @@ html {
 }
 
 .hero > .hero-content {
-  padding-top: 24px !important;
+  padding-top: 0 !important;
 }
 
 .contact-hero,
@@ -689,7 +689,7 @@ section[id] {
 @keyframes fadeSlideUp {
   0% {
     opacity: 0;
-    transform: translateY(20px);
+    transform: none;
   }
   100% {
     opacity: 1;
@@ -751,7 +751,7 @@ main > section[id], section[id] {
 .section-head { padding-top: 0; border-top: 0; margin-bottom: 24px; }
 
 /* Reveal transform on the landing target added 24px to some gaps. */
-.section-head.reveal, .contact-wrap.reveal { transform: none; }
+.section-head.reveal, .contact-wrap.reveal, .hero.reveal, .contact-layout.reveal { transform: none; }
 
 /* Cadens panel fits first viewport at 1440x900 */
 .product-panel { padding: 22px; gap: 22px; }
@@ -1005,7 +1005,10 @@ body{font-family:"Work Sans",sans-serif!important;font-size:16px!important;line-
 .site-header{height:65px!important;padding:0!important}
 .site-header.scrolled{padding:0!important}
 .site-header .nav{width:min(1140px,calc(100% - 48px))!important;height:64px!important;margin:0 auto!important;padding:0!important}
-.site-header .nav-links{gap:22px!important}
+.site-header .nav-links{gap:22px!important;padding:0!important;height:40px!important}
+.site-header .brand{gap:10px!important}.site-header .brand img{width:32px!important;height:32px!important}
+.site-header .brand span{font-size:1rem!important;letter-spacing:0!important;text-transform:none!important}
+.site-header .nav-cta{border:1px solid transparent!important;height:40px!important;min-height:40px!important;box-sizing:border-box!important;padding:0 16px!important;display:inline-flex!important;align-items:center!important}
 .site-header .nav-links a{font-size:.92rem!important;font-weight:500!important;padding-bottom:4px}
 .site-header .nav-links a.active{font-weight:500!important}
 .shell,main>section.shell,.container{width:min(1140px,calc(100% - 48px))!important;margin-left:auto!important;margin-right:auto!important}
