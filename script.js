@@ -2,9 +2,8 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Sticky Navigation Scroll Effect
-  const header = document.querySelector(".uni-header, .site-header");
+  const header = document.querySelector(".site-header");
   const handleScroll = () => {
-    if (!header) return;
     if (window.scrollY > 20) {
       header.classList.add("scrolled");
     } else {
@@ -22,19 +21,14 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("load", syncHeaderHeight);
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+  const isTouchDevice = window.matchMedia("(pointer: coarse)").matches || ("ontouchstart" in window && navigator.maxTouchPoints > 0);
   let lenis = null;
 
-  if (!prefersReducedMotion && typeof Lenis !== "undefined") { // force on desktop incl. touchscreen laptops; only reduced-motion skips
+  if (!prefersReducedMotion && typeof Lenis !== "undefined") {
     lenis = new Lenis({
       smoothWheel: true,
-      syncTouch: false,
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+      syncTouch: false
     });
-    // Native CSS smooth scrolling fights Lenis (double easing /
-    // anchor jumps); Lenis owns scrolling while it is active.
-    document.documentElement.classList.add("lenis-active");
 
     if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
       lenis.on("scroll", ScrollTrigger.update);
@@ -238,28 +232,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     target.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
     if (target.classList.contains("reveal")) target.classList.add("is-visible");
-    // Land the eyebrow itself 56px below the 65px header
-    // (121px from viewport top) on every anchor. Section/panel
-    // top padding differs per section (Services eyebrow landed
-    // y88 vs About y121 when targeting the section top), so
-    // target the kicker element directly, eyebrow-first.
-    // About eyebrow: .about-panel > .section-kicker; Services:
-    // .section-head > .section-kicker. Match both explicitly.
-    const visibleTarget = target.querySelector(
-      ".about-panel .section-kicker, .section-head .section-kicker, .section-kicker, .eyebrow, .kicker"
-    ) || target;
-    const headerHeight = header ? header.getBoundingClientRect().height : 65;
+    // Landing element: the eyebrow/kicker for open sections,
+    // but the card wrap for Contact. Contact's kicker sits
+    // inside the padded card (~32-48px inset); landing the
+    // kicker at header+24 pushed the card's top edge up
+    // under/behind the header with no visible space. Landing
+    // the card top edge at header+24 matches the other
+    // sections visually; the kicker then sits inside the
+    // card below it. Settle correction below measures this
+    // same visibleTarget, so it cannot pull back to kicker.
+    const visibleTarget = targetId === "#contact"
+      ? (target.querySelector(".contact-wrap") || target)
+      : (target.querySelector(".section-kicker, .eyebrow") || target);
     const landingTop = () => {
-      return visibleTarget.getBoundingClientRect().top + window.scrollY - (headerHeight + 56);
+      const headerHeight = header ? header.getBoundingClientRect().height : 0;
+      return visibleTarget.getBoundingClientRect().top + window.scrollY - (headerHeight + 24);
     };
     if (lenis) {
-      // Target the eyebrow element itself with exact offset so
-      // Lenis lands it at header+56 (y121) with no correction snap.
-      lenis.scrollTo(visibleTarget, {
-        offset: -(headerHeight + 56),
-        immediate: behavior === "auto",
-        duration: 1.2
-      });
+      lenis.scrollTo(Math.max(0, landingTop()), { immediate: behavior === "auto" });
     } else {
       window.scrollTo({ top: Math.max(0, landingTop()), behavior });
     }
@@ -272,13 +262,13 @@ document.addEventListener("DOMContentLoaded", () => {
     window.setTimeout(() => {
       if (token !== scrollToAnchor.token) return;
       const headerHeight = header ? header.getBoundingClientRect().height : 0;
-      const delta = visibleTarget.getBoundingClientRect().top - (headerHeight + 56);
+      const delta = visibleTarget.getBoundingClientRect().top - (headerHeight + 24);
       if (Math.abs(delta) > 1 && Math.abs(delta) < 160) {
         const corrected = Math.max(0, window.scrollY + delta);
-        if (lenis) lenis.scrollTo(corrected, { duration: 0.3 });
+        if (lenis) lenis.scrollTo(corrected, { immediate: true });
         else window.scrollTo({ top: corrected, behavior: "auto" });
       }
-    }, behavior === "auto" ? 60 : 1400);
+    }, behavior === "auto" ? 60 : 780);
     if (updateHash) {
       history.pushState(null, "", targetId);
     }
@@ -288,70 +278,15 @@ document.addEventListener("DOMContentLoaded", () => {
   ["wheel", "touchstart"].forEach((evt) =>
     window.addEventListener(evt, () => { scrollToAnchor.token++; }, { passive: true })
   );
-  // Scrollspy: Home / Services (#studio) / About underline follows
-  // click and scroll position. Nav links are "/#studio" style, so
-  // match by hash, not by href prefix.
-  const spyMap = { "#home": "/", "#studio": "/#studio", "#about": "/#about" };
-  let spyLockUntil = 0;
-  function setActiveNav(hash) {
-    const href = spyMap[hash];
-    if (!href) return;
-    document.querySelectorAll(".uni-links a, .mobile-drawer a").forEach((a) => {
-      const on = a.getAttribute("href") === href;
-      a.classList.toggle("active", on);
-      if (on) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
-    });
-  }
-  function updateScrollspy() {
-    if (Date.now() < spyLockUntil) return;
-    const probe = window.scrollY + 140;
-    let current = "#home";
-    ["#about", "#studio"].forEach((id) => {
-      const el = document.querySelector(id);
-      if (el && el.getBoundingClientRect().top + window.scrollY <= probe) current = id;
-    });
-    setActiveNav(current);
-  }
-  if (document.querySelector("#studio")) {
-    window.addEventListener("scroll", updateScrollspy, { passive: true });
-    if (lenis) lenis.on("scroll", updateScrollspy);
-    updateScrollspy();
-  }
-
-  // Intercept same-page anchors in every form the site uses:
-  // "#studio", "/#studio" (uni-header/drawer) and "/" for Home.
-  // Cross-page links (e.g. /#studio from /contact/) navigate
-  // normally; the hash handler below lands them on arrival.
-  document.querySelectorAll('a[href*="#"], a[href="/"]').forEach(anchor => {
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener("click", (event) => {
-      let url;
-      try { url = new URL(anchor.getAttribute("href"), window.location.href); }
-      catch (e) { return; }
-      const samePage = url.pathname === window.location.pathname ||
-        (url.pathname === "/" && window.location.pathname === "/index.html");
-      if (!samePage) return;
-      if (!url.hash) {
-        // Home link while already home: smooth-scroll to top.
-        event.preventDefault();
-        spyLockUntil = Date.now() + 1400;
-        setActiveNav("#home");
-        if (lenis) lenis.scrollTo(0);
-        else window.scrollTo({ top: 0, behavior: "smooth" });
-        history.pushState(null, "", "/");
-        return;
-      }
-      const targetId = legacyHashMap[url.hash] || url.hash;
-      if (!document.querySelector(targetId)) return;
+      const targetId = anchor.getAttribute("href");
       event.preventDefault();
-      spyLockUntil = Date.now() + 1400;
-      setActiveNav(targetId);
       scrollToAnchor(targetId);
     });
   });
 
   if (window.location.hash) {
-    setActiveNav(legacyHashMap[window.location.hash] || window.location.hash);
     if (legacyHashMap[window.location.hash]) {
       history.replaceState(null, "", legacyHashMap[window.location.hash]);
     }
@@ -365,7 +300,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   window.addEventListener("hashchange", () => {
-    setActiveNav(legacyHashMap[window.location.hash] || window.location.hash);
     if (legacyHashMap[window.location.hash]) {
       history.replaceState(null, "", legacyHashMap[window.location.hash]);
     }
@@ -441,8 +375,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const backToTop = document.querySelector(".back-to-top");
   if (backToTop) {
     backToTop.addEventListener("click", () => {
-      if (lenis) lenis.scrollTo(0);
-      else window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
     });
   }
 

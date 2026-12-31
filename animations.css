@@ -158,15 +158,26 @@ h2 {
 
 /* Step 5: Spacing, Hierarchy & Contrast Polish */
 :root {
-  --max: 1320px;
+  --max: 1140px;
   --header-h: 65px;
-  --anchor-gap: 56px;
+  --anchor-gap: 24px;
+}
+
+html {
+  scroll-padding-top: 0 !important;
 }
 
 .hero {
   min-height: auto;
-  padding-top: 48px;
+  padding-top: 24px !important;
   padding-bottom: 48px;
+}
+
+.contact-hero,
+.hero-section,
+.doc-shell {
+  padding-top: 24px !important;
+  margin-top: 0 !important;
 }
 
 .page-section {
@@ -175,7 +186,7 @@ h2 {
 
 main > section[id],
 section[id] {
-  scroll-margin-top: calc(var(--header-h) + var(--anchor-gap));
+  scroll-margin-top: 89px;
   padding-top: 0 !important;
 }
 
@@ -414,9 +425,8 @@ section[id] {
 
 .cadens-screen-item img {
   width: 100%;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 9 / 19.5;
   object-fit: cover;
-  object-position: center top;
   display: block;
   border-radius: 16px;
 }
@@ -554,11 +564,11 @@ section[id] {
    Loaded last on homepage and /cadens/, so these win.
    ============================================================ */
 :root {
-  --header-h: 65px;          /* .nav min-height 76px + 1px border */
-  --anchor-gap: 56px;
+  --header-h: 77px;          /* .nav min-height 76px + 1px border */
+  --anchor-gap: 24px;
   --muted: #b8becd;          /* AA small text on near-black */
 }
-html { scroll-padding-top: 0; } /* scroll-margin-top:121px handles landing; padding would double it */
+html { scroll-padding-top: calc(var(--header-h) + var(--anchor-gap)); }
 
 /* Header height must not change when .scrolled (was +20px padding,
    which shifted every landing depending on scroll state). */
@@ -693,7 +703,7 @@ main > section[id], section[id] {
    cases (#contact header-9, #about header-21, generic
    header+9) made native/hash landings section-dependent.
    Now: ONE formula everywhere — eyebrow lands at
-   header-height + 56px (JS targets the kicker element itself
+   header-height + 24px (JS targets the kicker element itself
    and runs a settle-correction pass; scroll-margin above is
    the uniform native fallback). No per-section offsets.
    ============================================================ */
@@ -756,7 +766,7 @@ main > section[id], section[id] {
 }
 
 /* ============================================================
-   Step 17: Contact card top edge lands at header + 56px.
+   Step 17: Contact card top edge lands at header + 24px.
    #contact section has padding-top:0 and .contact-wrap is
    its first child, so section top == card top; native/hash
    fallback scroll-margin header+24 therefore lands the card
@@ -822,42 +832,3 @@ main > section[id], section[id] {
 @media (prefers-reduced-motion: reduce) {
   .cadens-phone-frame .cadens-phone-screen-weekly { opacity: 0 !important; }
 }
-
-/* App pages: one shared structure (Cadens/WhatsDue/Coupon) */
-.app-page .nav-inner{height:64px}
-.app-page .hero{padding:56px 24px 48px;gap:60px;align-items:start}
-.app-page .hero-badge{margin-bottom:20px}
-.app-page .hero h1{min-height:2.1em;margin-bottom:20px}
-.app-page .hero-sub{min-height:110px;margin-bottom:20px}
-.app-page .hero-tagline{margin:0 0 16px;font-size:1rem}
-.app-page .hero-actions{min-height:48px}
-.app-page .product-meta-links{margin-top:16px;display:flex;gap:16px;flex-wrap:wrap}
-.app-page .hero-note{margin-top:14px}
-.app-page .hero-visual{align-items:flex-start}
-.app-page .cadens-phone-frame,.app-page .hero-phone{width:260px;aspect-ratio:9/16;border-radius:30px;padding:8px}
-.app-page .cadens-screens-row{padding:24px 0 48px}
-.app-page .section{padding:0 24px 64px}
-@media(max-width:800px){.app-page .hero{padding:40px 20px 40px;gap:40px}.app-page .hero h1{min-height:0}.app-page .hero-sub{min-height:0}.app-page .cadens-phone-frame,.app-page .hero-phone{width:min(260px,72vw)}}
-
-/* Unified header (all pages): container 1140, height 64, gap 22 */
-.site-header,body>nav,.topbar{position:sticky;top:0;z-index:100;background:rgba(13,13,13,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(245,245,240,.1);padding:0}
-.site-header .nav,.topbar .nav,body>nav .nav-inner{width:min(1140px,calc(100% - 48px));max-width:1140px;margin:0 auto;height:64px!important;min-height:64px!important;max-height:64px!important;display:flex;align-items:center;gap:22px;padding:0;box-sizing:border-box}
-.brand,.nav-logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1rem;color:#f5f5f0;text-decoration:none;white-space:nowrap}
-.brand img,.nav-logo img{width:32px;height:32px;border-radius:8px;object-fit:cover}
-.brand span{font-size:1rem;letter-spacing:0;text-transform:none}
-.nav-links,.navlinks{display:flex;align-items:center;gap:22px;margin-left:auto;font-size:.86rem;font-weight:600}
-.nav-links a,.navlinks a{color:#a1a1a1;text-decoration:none;position:relative;white-space:nowrap}
-.nav-links a:hover,.navlinks a:hover{color:#f5f5f0}
-.nav-links a.active,.navlinks a.active{color:#f5f5f0}
-.nav-links a.active::after,.navlinks a.active::after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:2px;background:#c9a84c}
-.site-header .button,.topbar .button,.nav-cta{min-height:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:8px;font-size:.86rem;font-weight:700;white-space:nowrap;text-decoration:none;box-sizing:border-box}
-@media(max-width:900px){.nav-links a:not(.nav-cta),.navlinks a{display:none}.site-header .button,.topbar .button{display:none}}
-
-/* Anchor landing + Lenis (Dec 30): 65px header + 56px gap = 121px
-   on every section, every page loading this sheet. */
-html{scroll-padding-top:0}
-section[id],main>section[id]{scroll-margin-top:121px}
-html.lenis-active,html.lenis-active body{scroll-behavior:auto!important}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-stopped{overflow:hidden}
