@@ -1019,3 +1019,12 @@ main>section:first-child,.hero,.app-hero,.contact-hero{padding-top:40px!importan
 
 .hero p,.app-hero p,.section-head p,.about-panel p,main section>p,.lead{font-family:"Work Sans",sans-serif!important;font-size:1.1rem!important;font-weight:400!important;line-height:1.6!important}
 .eyebrow,.section-kicker,.hero-badge,.badge{font-family:"Work Sans",sans-serif!important;font-weight:700!important}
+
+/* === TOP GAP FORCE 2026-12-31 uni6: badge/panel top = y105 (65 header + 40) ===
+   Winning-rule audit: main>section[id]{padding-top:0!important} (0,1,2) beat
+   .hero{padding-top:40px!important} (0,1,0); final first-child rule tied it.
+   ID selectors below (1,x,x) win outright. Reveal transform killed on hero/about. */
+main>section#home.hero{padding-top:40px!important;margin-top:0!important;transform:none!important}
+main>section#home.hero .hero-content{padding-top:0!important;margin-top:0!important;transform:none!important}
+main>section#about{scroll-margin-top:105px!important;padding-top:0!important}
+main>section#about .about-panel{transform:none!important;margin-top:0!important}
