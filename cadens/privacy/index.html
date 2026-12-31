@@ -493,22 +493,28 @@
       background: radial-gradient(circle at 20% 14%, rgba(228,195,127,0.14), transparent 36%), var(--panel); }
     .cadens-card img { mix-blend-mode: screen; }
   </style>
-  <link rel="stylesheet" href="../../animations.css?v=20261231-1" />
+  <link rel="stylesheet" href="../../animations.css?v=20261231-2" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="shell nav" aria-label="Primary navigation">
-      <a class="brand" href="../../" aria-label="Shivora Labs home">
-        <img src="../../Icons/favicon-120.png" alt="" />
-        <span>Shivora <strong>Labs</strong></span>
+    <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="/" aria-label="Shivora Labs home">
+        <img src="/Icons/favicon-120.png" alt="Shivora Labs" />
+        <span>Shivora Labs</span>
       </a>
       <nav class="nav-links" aria-label="Site links">
-        <a href="../../#studio">Studio</a>
-        <a href="../../#cadens">Cadens</a>
-        <a href="../terms/">Terms</a>
-        <a href="../../#contact">Contact</a>
+        <a href="/">Home</a>
+        <a href="/#studio">Services</a>
+        <a href="/cadens/">Cadens</a>
+        <a href="/whatsdue/">What's Due</a>
+        <a href="/coupon-clipper/">Coupon Clipper</a>
+        <a href="/#about">About</a>
+        <a href="/contact/">Contact</a>
+        <a class="button primary nav-cta" href="/contact/">Free audit</a>
       </nav>
-      <a class="button" href="../../">Back to Shivora Labs</a>
+      <button class="hamburger" type="button" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
     </div>
   </header>
 
