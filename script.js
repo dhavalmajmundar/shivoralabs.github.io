@@ -243,18 +243,16 @@ document.addEventListener("DOMContentLoaded", () => {
     // Landing element: the eyebrow/kicker for open sections,
     // but the card wrap for Contact. Contact's kicker sits
     // inside the padded card (~32-48px inset); landing the
-    // kicker at header+24 pushed the card's top edge up
+    // kicker at header+40 pushed the card's top edge up
     // under/behind the header with no visible space. Landing
-    // the card top edge at header+24 matches the other
+    // the card top edge at header+40 matches the other
     // sections visually; the kicker then sits inside the
     // card below it. Settle correction below measures this
     // same visibleTarget, so it cannot pull back to kicker.
-    const visibleTarget = targetId === "#contact"
-      ? (target.querySelector(".contact-wrap") || target)
-      : (target.querySelector(".section-kicker, .eyebrow") || target);
+    const visibleTarget = target.querySelector(".about-panel, .contact-wrap") || target;
     const landingTop = () => {
       const headerHeight = header ? header.getBoundingClientRect().height : 0;
-      return visibleTarget.getBoundingClientRect().top + window.scrollY - (headerHeight + 24);
+      return visibleTarget.getBoundingClientRect().top + window.scrollY - (headerHeight + 40);
     };
     if (lenis) {
       lenis.scrollTo(Math.max(0, landingTop()), { immediate: behavior === "auto" });
@@ -271,7 +269,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (token !== scrollToAnchor.token) return;
       if (lenis && lenis.resize) lenis.resize();
       const headerHeight = header ? header.getBoundingClientRect().height : 0;
-      const delta = visibleTarget.getBoundingClientRect().top - (headerHeight + 24);
+      const delta = visibleTarget.getBoundingClientRect().top - (headerHeight + 40);
       if (Math.abs(delta) > 1) {
         const corrected = Math.max(0, window.scrollY + delta);
         if (lenis) lenis.scrollTo(corrected, { immediate: true, force: true });
