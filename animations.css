@@ -998,3 +998,19 @@ main > section[id], section[id] {
 @media (prefers-reduced-motion: reduce) {
   .cadens-phone-frame .cadens-phone-screen-weekly { opacity: 0 !important; }
 }
+
+/* === UNIFORMITY FINAL 2026-12-31: one scale, one geometry, all pages === */
+html{scrollbar-gutter:stable;scroll-padding-top:0!important}
+body{font-family:"Work Sans",sans-serif!important;font-size:16px!important;line-height:1.6}
+.site-header{height:65px!important;padding:0!important}
+.site-header.scrolled{padding:0!important}
+.site-header .nav{width:min(1140px,calc(100% - 48px))!important;height:64px!important;margin:0 auto!important;padding:0!important}
+.site-header .nav-links{gap:22px!important}
+.site-header .nav-links a{font-size:.92rem!important;font-weight:500!important;padding-bottom:4px}
+.site-header .nav-links a.active{font-weight:500!important}
+.shell,main>section.shell,.container{width:min(1140px,calc(100% - 48px))!important;margin-left:auto!important;margin-right:auto!important}
+h1,.hero h1,.contact-hero h1,.app-hero h1{font-family:"Instrument Serif",Georgia,serif!important;font-size:clamp(2.6rem,4.4vw,3.8rem)!important;line-height:1.12!important}
+h2,.section-head h2{font-family:"Instrument Serif",Georgia,serif!important;font-size:clamp(2rem,3.2vw,2.6rem)!important;line-height:1.14!important}
+.eyebrow,.section-kicker,.hero-badge,.badge{font-size:.72rem!important;letter-spacing:.14em!important;text-transform:uppercase}
+section[id]{scroll-margin-top:89px!important}
+main>section:first-child,.hero,.app-hero,.contact-hero{padding-top:24px!important;margin-top:0!important}

@@ -1,6 +1,14 @@
 /* Core Interactivity Script - Shivora Labs */
 
 document.addEventListener("DOMContentLoaded", () => {
+  // UNIFORMITY ACTIVE: exactly one underline, current page/section, first click
+  (()=>{const links=[...document.querySelectorAll(".site-header .nav-links a:not(.nav-cta)")];
+   const setActive=a=>links.forEach(l=>l.classList.toggle("active",l===a));
+   const path=location.pathname;
+   let cur=links.find(l=>{const u=new URL(l.href);return u.pathname===path&&!u.hash})||links[0];
+   if(path==="/"&&location.hash)cur=links.find(l=>l.getAttribute("href")==="/"+location.hash)||cur;
+   setActive(cur);
+   links.forEach(l=>l.addEventListener("click",()=>setActive(l)));})();
   // 1. Sticky Navigation Scroll Effect
   const header = document.querySelector(".site-header");
   const handleScroll = () => {
