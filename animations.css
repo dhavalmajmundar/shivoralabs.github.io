@@ -124,6 +124,53 @@ h2 {
   gap: 20px;
 }
 
+.site-header .hamburger {
+  display: none;
+  background: none;
+  border: 0;
+  color: #f6f7fb;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.site-header .hamburger svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 65px 0 0 0;
+  z-index: 250;
+  background: rgba(5, 6, 10, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: none;
+  flex-direction: column;
+  padding: 24px;
+  gap: 16px;
+}
+
+.mobile-drawer.open {
+  display: flex !important;
+}
+
+@media (max-width: 900px) {
+  .site-header .nav-links {
+    display: none !important;
+  }
+  .site-header .hamburger {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
 .site-header.scrolled {
   background: rgba(14, 16, 15, 0.78);
   backdrop-filter: blur(14px);
@@ -200,6 +247,12 @@ h2 {
   --anchor-gap: 24px;
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 html {
   scroll-padding-top: 0 !important;
 }
@@ -220,7 +273,12 @@ html {
   margin-right: auto !important;
 }
 
+.hero > .hero-content {
+  padding-top: 24px !important;
+}
+
 .contact-hero,
+.contact-wrap,
 .hero-section,
 .doc-shell {
   padding-top: 24px !important;

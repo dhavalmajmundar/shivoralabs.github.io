@@ -315,6 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const toggleMenu = () => {
       const isOpen = drawer.classList.contains("open");
       drawer.classList.toggle("open");
+      hamburger.setAttribute("aria-expanded", String(!isOpen));
       
       // Update hamburger SVG icon based on state
       if (!isOpen) {
