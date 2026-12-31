@@ -267,16 +267,19 @@ document.addEventListener("DOMContentLoaded", () => {
     // to the exact landing if still close and user hasn't
     // scrolled away.
     const token = ++scrollToAnchor.token;
-    window.setTimeout(() => {
+    const settle = () => {
       if (token !== scrollToAnchor.token) return;
+      if (lenis && lenis.resize) lenis.resize();
       const headerHeight = header ? header.getBoundingClientRect().height : 0;
       const delta = visibleTarget.getBoundingClientRect().top - (headerHeight + 24);
-      if (Math.abs(delta) > 1 && Math.abs(delta) < 160) {
+      if (Math.abs(delta) > 1) {
         const corrected = Math.max(0, window.scrollY + delta);
-        if (lenis) lenis.scrollTo(corrected, { immediate: true });
+        if (lenis) lenis.scrollTo(corrected, { immediate: true, force: true });
         else window.scrollTo({ top: corrected, behavior: "auto" });
       }
-    }, behavior === "auto" ? 60 : 780);
+    };
+    (behavior === "auto" ? [60,300,800] : [850,1300,1900]).forEach(ms=>window.setTimeout(settle,ms));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>window.setTimeout(settle,50));
     if (updateHash) {
       history.pushState(null, "", targetId);
     }
@@ -286,11 +289,12 @@ document.addEventListener("DOMContentLoaded", () => {
   ["wheel", "touchstart"].forEach((evt) =>
     window.addEventListener(evt, () => { scrollToAnchor.token++; }, { passive: true })
   );
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  document.querySelectorAll('a[href*="#"]').forEach(anchor => {
     anchor.addEventListener("click", (event) => {
-      const targetId = anchor.getAttribute("href");
+      const url = new URL(anchor.href, location.href);
+      if (url.pathname !== location.pathname || !url.hash) return;
       event.preventDefault();
-      scrollToAnchor(targetId);
+      scrollToAnchor(url.hash);
     });
   });
 

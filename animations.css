@@ -1012,8 +1012,10 @@ body{font-family:"Work Sans",sans-serif!important;font-size:16px!important;line-
 .site-header .nav-links a{font-size:.92rem!important;font-weight:500!important;padding-bottom:4px}
 .site-header .nav-links a.active{font-weight:500!important}
 .shell,main>section.shell,.container{width:min(1140px,calc(100% - 48px))!important;margin-left:auto!important;margin-right:auto!important}
-h1,.hero h1,.contact-hero h1,.app-hero h1{font-family:"Instrument Serif",Georgia,serif!important;font-size:clamp(2.6rem,4.4vw,3.8rem)!important;line-height:1.12!important}
-h2,.section-head h2{font-family:"Instrument Serif",Georgia,serif!important;font-size:clamp(2rem,3.2vw,2.6rem)!important;line-height:1.14!important}
+h1,h2,.hero h1,.contact-hero h1,.app-hero h1,.section-head h2,.features-section h2,.screenshots-section h2,.invite-section h2,.about-panel h2{font-family:"Instrument Serif",Georgia,serif!important;font-size:clamp(2.6rem,4.4vw,3.8rem)!important;font-weight:400!important;font-style:italic!important;line-height:1.12!important;letter-spacing:0!important}
 .eyebrow,.section-kicker,.hero-badge,.badge{font-size:.72rem!important;letter-spacing:.14em!important;text-transform:uppercase}
 section[id]{scroll-margin-top:89px!important}
 main>section:first-child,.hero,.app-hero,.contact-hero{padding-top:24px!important;margin-top:0!important}
+
+.hero p,.app-hero p,.section-head p,.about-panel p,main section>p,.lead{font-family:"Work Sans",sans-serif!important;font-size:1.1rem!important;font-weight:400!important;line-height:1.6!important}
+.eyebrow,.section-kicker,.hero-badge,.badge{font-family:"Work Sans",sans-serif!important;font-weight:700!important}
