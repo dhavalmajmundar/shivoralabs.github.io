@@ -45,15 +45,32 @@
   }
 }
 
+body {
+  font-family: "Work Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
 .hero h1,
-.section-head h2,
-.contact-card h1,
 .contact-hero h1,
-h1,
-h2 {
-  line-height: 1.12;
+.contact-card h1 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(2.6rem, 4.4vw, 3.8rem) !important;
+  line-height: 1.12 !important;
   padding-left: 0.14em;
   margin-left: -0.14em;
+  overflow: visible !important;
+}
+
+.section-head h2,
+.features-section h2,
+.screenshots-section h2,
+.invite-section h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(2rem, 3.2vw, 2.6rem) !important;
+  line-height: 1.14 !important;
+  padding-left: 0.08em;
+  margin-left: -0.08em;
   overflow: visible !important;
 }
 
