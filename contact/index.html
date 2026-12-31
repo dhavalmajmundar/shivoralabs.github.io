@@ -23,8 +23,6 @@
   
   <!-- External Stylesheets -->
   <link rel="stylesheet" href="../styles.css?v=20261230-smooth2" />
-  <link rel="stylesheet" href="../animations.css?v=20261230-smooth2" />
-  
   <style>
     /* Specific styles for the Contact layout */
     .contact-layout {
@@ -199,7 +197,8 @@
 .nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:flex}
 .nav-dropdown-menu a{padding:8px 10px;border-radius:8px;white-space:nowrap}
 .nav-dropdown-menu a:hover,.nav-dropdown-menu a:focus{background:rgba(255,255,255,.08)}
-</style></head>
+</style>  <link rel="stylesheet" href="../animations.css?v=20261231-4" />
+</head>
 <body>
 
   <!-- Background Auroras -->
@@ -225,7 +224,27 @@
 .uni-header .uni-cta{color:#f5f1e8;text-decoration:none;font-size:.86rem;font-weight:600;white-space:nowrap;height:40px;padding:0 18px;display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.22);border-radius:8px}
 .uni-header .uni-cta:hover{border-color:#e4c37f}
 @media(max-width:980px){.uni-header .uni-links{display:none}.uni-header .uni-cta{margin-left:auto}}
-</style><header class="uni-header"><div class="uni-inner"><a class="uni-brand" href="/" aria-label="Shivora Labs home"><img src="/Icons/favicon-120.png" alt="Shivora Labs logo mark"/><span>Shivora <strong>Labs</strong></span></a><nav class="uni-links" aria-label="Site links"><a href="/">Home</a><a href="/#studio">Services</a><a href="/cadens/">Cadens</a><a href="/whatsdue/">What's Due</a><a href="/coupon-clipper/">Coupon Clipper</a><a href="/#about">About</a><a href="/contact/" class="active">Contact</a></nav><a class="uni-cta" href="/contact/">Free audit</a></div></header>
+</style>  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="/" aria-label="Shivora Labs home">
+        <img src="/Icons/favicon-120.png" alt="Shivora Labs" />
+        <span>Shivora Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Site links">
+        <a href="/">Home</a>
+        <a href="/#studio">Services</a>
+        <a href="/cadens/">Cadens</a>
+        <a href="/whatsdue/">What's Due</a>
+        <a href="/coupon-clipper/">Coupon Clipper</a>
+        <a href="/#about">About</a>
+        <a href="/contact/" class="active">Contact</a>
+        <a class="button primary nav-cta" href="/contact/" class="active">Free audit</a>
+      </nav>
+      <button class="hamburger" type="button" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+    </div>
+  </header>
 <style id="uni-top-spacing">
 /* Unified top spacing (all pages): 56px from header bottom to first badge/heading; 1140px content container aligned with header. */
 :root{--max:1140px!important}
